@@ -1,1052 +1,1050 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IC2 Capacitaciones — Laboratorio Virtual Interactivo</title>
-<style>
-  :root {
-    --bg-main: #0b111c;
-    --bg-panel: #121b2b;
-    --bg-card: #182338;
-    --bg-hover: #21304d;
-    --border: #2a3c5e;
-    --text-primary: #f1f5f9;
-    --text-muted: #94a3b8;
-    --accent-blue: #38bdf8;
-    --accent-cyan: #22d3ee;
-    --accent-green: #22c55e;
-    --accent-amber: #f59e0b;
-    --accent-red: #ef4444;
-    --accent-orange: #f97316;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  body {
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background-color: var(--bg-main);
-    color: var(--text-primary);
-    line-height: 1.45;
-    min-height: 100vh;
-    padding: 12px;
-  }
-
-  .app-shell {
-    max-width: 1280px;
-    margin: 0 auto;
-    background: var(--bg-panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-  }
-
-  header.top-bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    padding: 14px 20px;
-    background: linear-gradient(90deg, #0f172a 0%, #172554 100%);
-    border-bottom: 1px solid var(--border);
-  }
-
-  header.top-bar h1 {
-    font-size: 1.15rem;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-    color: #ffffff;
-  }
-
-  header.top-bar .subtitle {
-    font-size: 0.82rem;
-    color: #cbd5e1;
-  }
-
-  .mode-badge {
-    background: rgba(34, 197, 94, 0.16);
-    border: 1px solid rgba(34, 197, 94, 0.45);
-    color: #86efac;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 600;
-  }
-
-  nav.tabs-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 10px 16px;
-    background: #0e1624;
-    border-bottom: 1px solid var(--border);
-  }
-
-  button.tab-btn {
-    background: var(--bg-card);
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-    padding: 8px 14px;
-    border-radius: 8px;
-    font-size: 0.86rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-
-  button.tab-btn:hover {
-    color: var(--text-primary);
-    background: var(--bg-hover);
-  }
-
-  button.tab-btn.active {
-    background: #0284c7;
-    border-color: #38bdf8;
-    color: #ffffff;
-  }
-
-  main.tab-content {
-    padding: 16px;
-  }
-
-  section.tab-panel {
-    display: none;
-  }
-
-  section.tab-panel.active {
-    display: block;
-  }
-
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 16px;
-  }
-
-  @media (max-width: 900px) {
-    .grid-2 {
-      grid-template-columns: 1fr;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Calefón — Tiro Natural Ionizado y Tiro Forzado | IC2</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --panel: #111827;
+      --panel-2: #172033;
+      --border: #26334d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gas: #f59e0b;
+      --fire: #fb923c;
+      --water: #06b6d4;
+      --hot: #ef4444;
+      --ok: #22c55e;
+      --err: #ef4444;
+      --warn: #eab308;
     }
-  }
 
-  .card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 14px;
-  }
+    * { box-sizing: border-box; user-select: none; }
 
-  .card h2 {
-    font-size: 1rem;
-    margin-bottom: 10px;
-    color: var(--accent-blue);
-  }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(251, 146, 60, 0.08), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
-  .card h3 {
-    font-size: 0.92rem;
-    margin: 12px 0 6px;
-    color: var(--accent-cyan);
-  }
+    header {
+      background: linear-gradient(90deg, #0d1424, #141f36, #0d1424);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-  .controls-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-  button.ctrl-btn {
-    border: none;
-    border-radius: 7px;
-    padding: 8px 12px;
-    font-size: 0.84rem;
-    font-weight: 700;
-    cursor: pointer;
-    color: #ffffff;
-    transition: transform 0.08s ease, opacity 0.15s ease;
-  }
+    .badge-ic2 {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #090d16;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.6px;
+    }
 
-  button.ctrl-btn:active {
-    transform: scale(0.98);
-  }
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
 
-  .btn-on { background: #16a34a; }
-  .btn-off { background: #475569; }
-  .btn-gas-open { background: #ea580c; }
-  .btn-gas-closed { background: #334155; }
-  .btn-warn { background: #d97706; }
-  .btn-danger { background: #dc2626; }
-  .btn-primary { background: #0284c7; }
+    .sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
 
-  .slider-group {
-    background: #0f172a;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 12px;
-    margin-bottom: 12px;
-  }
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
 
-  .slider-header {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.84rem;
-    margin-bottom: 6px;
-  }
+    .mode-switch {
+      display: inline-flex;
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+    }
 
-  input[type="range"] {
-    width: 100%;
-    accent-color: var(--accent-blue);
-    cursor: pointer;
-  }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      transition: all 0.15s ease;
+    }
 
-  .diag-box {
-    border-radius: 8px;
-    padding: 10px 12px;
-    margin-bottom: 12px;
-    border-left: 4px solid var(--accent-green);
-    background: rgba(34, 197, 94, 0.12);
-    font-size: 0.88rem;
-  }
+    .mode-btn.active {
+      background: var(--accent);
+      color: #06101b;
+    }
 
-  .diag-box.warn {
-    border-left-color: var(--accent-amber);
-    background: rgba(245, 158, 11, 0.14);
-  }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    }
 
-  .diag-box.err {
-    border-left-color: var(--accent-red);
-    background: rgba(239, 68, 68, 0.15);
-  }
+    .btn:hover { border-color: var(--accent); }
+    .btn:active { transform: scale(0.98); }
+    .btn.primary {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      border-color: #22c55e;
+      color: #051309;
+      font-weight: 800;
+    }
+    .btn.danger {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+    .btn.fix {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #7dd3fc;
+    }
 
-  .metrics-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-bottom: 12px;
-  }
+    main {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+      padding: 16px 20px 22px;
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
 
-  .metric-tile {
-    background: #0f172a;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 10px;
-  }
+    @media (max-width: 1020px) {
+      main { grid-template-columns: 1fr; }
+    }
 
-  .metric-label {
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-  }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
 
-  .metric-val {
-    font-size: 1.02rem;
-    font-weight: 700;
-    margin-top: 2px;
-  }
+    .canvas-wrap {
+      position: relative;
+      background: #060911;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      overflow: hidden;
+    }
 
-  .steps-list {
-    padding-left: 18px;
-    font-size: 0.85rem;
-    color: #cbd5e1;
-  }
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
 
-  .steps-list li {
-    margin-bottom: 6px;
-  }
+    .hud-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
 
-  .svg-stage {
-    background: #0b1220;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
+    @media (max-width: 640px) {
+      .hud-strip { grid-template-columns: repeat(2, 1fr); }
+    }
 
-  svg {
-    width: 100%;
-    max-width: 620px;
-    height: auto;
-    display: block;
-  }
+    .metric {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
 
-  .dmm-screen {
-    background: #94a3b8;
-    color: #0f172a;
-    font-family: 'Courier New', Courier, monospace;
-    border-radius: 8px;
-    padding: 14px 16px;
-    border: 3px solid #334155;
-    margin-bottom: 12px;
-  }
+    .metric .lbl {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
 
-  .dmm-top {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.78rem;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
+    .metric .val {
+      font-size: 18px;
+      font-weight: 800;
+      margin-top: 3px;
+    }
 
-  .dmm-readout {
-    font-size: 2rem;
-    font-weight: 900;
-    text-align: right;
-    letter-spacing: 1px;
-  }
+    .status-banner {
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      border: 1px solid var(--border);
+      background: #0c1322;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
 
-  select.sel-input {
-    background: #0f172a;
-    color: var(--text-primary);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 7px 10px;
-    font-size: 0.85rem;
-    width: 100%;
-    margin-bottom: 10px;
-  }
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      margin-top: 4px;
+      flex-shrink: 0;
+      background: var(--muted);
+    }
 
-  .note-small {
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    margin-top: 6px;
-  }
-</style>
+    .dot.ok { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+    .dot.err { background: var(--err); box-shadow: 0 0 12px var(--err); }
+    .dot.warn { background: var(--warn); box-shadow: 0 0 10px var(--warn); }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--accent);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .control-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .slider-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .fault-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .fault-grid { grid-template-columns: 1fr; }
+    }
+
+    .fault-chip {
+      background: #0c1322;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .fault-chip:hover { border-color: var(--warn); }
+    .fault-chip.active-fault {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: var(--err);
+      color: #fecaca;
+    }
+
+    .diag-box {
+      background: #070b14;
+      border: 1px solid #24324d;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      min-height: 92px;
+    }
+
+    .diag-code {
+      display: inline-block;
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 800;
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+
+    .diag-code.ok {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sw {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+  </style>
 </head>
 <body>
-<div class="app-shell">
-  <header class="top-bar">
-    <div>
-      <h1>IC2 CAPACITACIONES — LABORATORIO VIRTUAL INTERACTIVO</h1>
-      <div class="subtitle">Relator: Carlos P. Silva G. | Instalador Autorizado SEC (Electricidad Clase D &amp; Gas Clase 3)</div>
+  <header>
+    <div class="brand">
+      <span class="badge-ic2">IC2</span>
+      <div>
+        <h1>Simulador de Calefón: Tiro Natural Ionizado &amp; Tiro Forzado</h1>
+        <div class="sub">Animación de flujos (agua, gas, aire/humos), ionización, presostato y detección de fallas</div>
+      </div>
     </div>
-    <div class="mode-badge" id="simClockBadge">SIMULADOR ACTIVO • 0.0 s</div>
+
+    <div class="top-controls">
+      <div class="mode-switch" role="group" aria-label="Tipo de calefón">
+        <button class="mode-btn active" id="btnNatural" onclick="setMode('natural')">Tiro Natural Ionizado</button>
+        <button class="mode-btn" id="btnForzado" onclick="setMode('forzado')">Tiro Forzado</button>
+      </div>
+      <button class="btn fix" onclick="repairAll()">Reparar Falla</button>
+      <button class="btn danger" onclick="resetSim()">Reiniciar</button>
+    </div>
   </header>
 
-  <nav class="tabs-bar" role="tablist" aria-label="Simuladores del Laboratorio">
-    <button class="tab-btn active" data-tab="tab1" type="button">1. Ionizado Básico</button>
-    <button class="tab-btn" data-tab="tab2" type="button">2. Tiro Natural y Forzado + Manómetro</button>
-    <button class="tab-btn" data-tab="tab3" type="button">3. Tiro Inducido y Tipo Junkers</button>
-    <button class="tab-btn" data-tab="tab4" type="button">4. Diagnóstico &amp; Multímetro</button>
-    <button class="tab-btn" data-tab="tab5" type="button">5. Circuitos &amp; Ley de Ohm</button>
-  </nav>
+  <main>
+    <!-- COLUMNA IZQUIERDA: ESCENA ANIMADA Y TELEMETRÍA -->
+    <section class="card">
+      <div class="canvas-wrap">
+        <canvas id="simCanvas" width="820" height="500"></canvas>
+      </div>
 
-  <main class="tab-content">
-    <!-- TAB 1: IONIZADO BÁSICO -->
-    <section id="tab1" class="tab-panel active">
-      <div class="grid-2">
-        <div class="card">
-          <h2>1. Simulador de Calefón Ionizado (Secuencia Estándar)</h2>
-          <div class="controls-row">
-            <button id="t1BtnPilas" class="ctrl-btn btn-on" type="button">Pilas 3V (D): CON CARGA (3.0 V)</button>
-            <button id="t1BtnGas" class="ctrl-btn btn-gas-open" type="button">Llave Gas: ABIERTA</button>
-            <button id="t1BtnAgua" class="ctrl-btn btn-off" type="button">Grifo Agua Caliente: CERRADO</button>
-            <button id="t1BtnFalla" class="ctrl-btn btn-warn" type="button">Falla: Ninguna</button>
-          </div>
+      <div class="legend">
+        <span><i class="sw" style="background:#06b6d4;"></i>Agua fría</span>
+        <span><i class="sw" style="background:#ef4444;"></i>Agua caliente</span>
+        <span><i class="sw" style="background:#f59e0b;"></i>Gas / Llama</span>
+        <span><i class="sw" style="background:#38bdf8;"></i>Señal / Ionización</span>
+        <span><i class="sw" style="background:#94a3b8;"></i>Gases de combustión</span>
+      </div>
 
-          <div class="slider-group">
-            <div class="slider-header">
-              <span>Caudal de Agua (Venturi / Diafragma)</span>
-              <strong id="t1CaudalLabel">0.0 L/min (Umbral: 2.5 L/min)</strong>
-            </div>
-            <input id="t1CaudalRange" type="range" min="0" max="10" step="0.5" value="0">
-          </div>
+      <div class="status-banner" id="statusBanner">
+        <div class="dot warn" id="statusDot"></div>
+        <div id="statusText">En espera de demanda de agua caliente. Abra la llave de agua caliente para iniciar la secuencia.</div>
+      </div>
 
-          <div class="metrics-grid">
-            <div class="metric-tile">
-              <div class="metric-label">Corriente Llama</div>
-              <div class="metric-val" id="t1IonVal">0.0 µA</div>
-            </div>
-            <div class="metric-tile">
-              <div class="metric-label">Temp. Salida ACS</div>
-              <div class="metric-val" id="t1TempVal">15.0 °C</div>
-            </div>
-            <div class="metric-tile">
-              <div class="metric-label">Estado Módulo</div>
-              <div class="metric-val" id="t1ModVal">REPOSO</div>
-            </div>
-          </div>
-
-          <div class="svg-stage">
-            <svg viewBox="0 0 600 310" aria-label="Esquema Calefón Ionizado">
-              <rect x="140" y="20" width="320" height="265" rx="14" fill="#111827" stroke="#475569" stroke-width="2"/>
-              <text x="300" y="42" fill="#e2e8f0" font-size="13" font-weight="bold" text-anchor="middle">CÁMARA Y SERPENTÍN INTERCAMBIADOR</text>
-
-              <!-- Serpentín -->
-              <path d="M 200 75 L 400 75 L 400 100 L 200 100 L 200 125 L 400 125" fill="none" stroke="#f97316" stroke-width="6" stroke-linecap="round"/>
-              <text x="300" y="145" fill="#fdba74" font-size="11" text-anchor="middle">Serpentín de Cobre (ACS)</text>
-
-              <!-- Quemador y Llama -->
-              <rect x="210" y="165" width="180" height="16" rx="4" fill="#64748b"/>
-              <g id="t1FlameGroup" opacity="0">
-                <polygon points="235,165 245,142 255,165" fill="#38bdf8"/>
-                <polygon points="270,165 282,136 294,165" fill="#60a5fa"/>
-                <polygon points="305,165 317,138 329,165" fill="#38bdf8"/>
-                <polygon points="340,165 352,143 364,165" fill="#60a5fa"/>
-              </g>
-
-              <!-- Chispa -->
-              <circle id="t1SparkDot" cx="222" cy="154" r="6" fill="#facc15" opacity="0"/>
-
-              <!-- Sonda ionización -->
-              <line x1="378" y1="145" x2="378" y2="165" stroke="#22d3ee" stroke-width="3"/>
-              <text x="378" y="138" fill="#22d3ee" font-size="10" text-anchor="middle">Ionización</text>
-
-              <!-- Módulo y Cuerpo Agua -->
-              <rect id="t1ModBox" x="30" y="160" width="95" height="90" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
-              <text x="77" y="185" fill="#86efac" font-size="11" font-weight="bold" text-anchor="middle">MÓDULO 3V</text>
-              <text id="t1ModSvgText" x="77" y="206" fill="#f8fafc" font-size="10" text-anchor="middle">REPOSO</text>
-
-              <rect id="t1WaterBox" x="475" y="160" width="95" height="90" rx="8" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
-              <text x="522" y="185" fill="#bae6fd" font-size="11" font-weight="bold" text-anchor="middle">CUERPO AGUA</text>
-              <text id="t1SwitchSvgText" x="522" y="206" fill="#f8fafc" font-size="10" text-anchor="middle">Switch: ABIERTO</text>
-            </svg>
-          </div>
+      <div class="hud-strip">
+        <div class="metric">
+          <div class="lbl">Estado Secuencia</div>
+          <div class="val" id="mState" style="color:#38bdf8;">STANDBY</div>
         </div>
-
-        <div class="card">
-          <h2>Estado y Diagnóstico de Secuencia</h2>
-          <div id="t1DiagBox" class="diag-box">
-            <strong>En reposo:</strong> Grifo cerrado. El microswitch permanece abierto y el módulo espera demanda de agua.
-          </div>
-          <h3>Secuencia Operativa (Calefón Ionizado)</h3>
-          <ol class="steps-list">
-            <li><strong>Paso 1:</strong> Al abrir el grifo (caudal &ge; 2.5 L/min), el flujo mueve el diafragma y cierra el microswitch.</li>
-            <li><strong>Paso 2:</strong> Con pilas de 3.0 V en buen estado, el módulo recibe señal y activa tren de chispas.</li>
-            <li><strong>Paso 3:</strong> Con llave de gas abierta y sin obstrucción, se enciende el quemador y abre electroválvula.</li>
-            <li><strong>Paso 4:</strong> La llama rectifica corriente hacia tierra (&ge; 1.5 µA), confirma ionización y detiene la chispa.</li>
-          </ol>
+        <div class="metric">
+          <div class="lbl">Corriente Ionización</div>
+          <div class="val" id="mIon">0.0 µA</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">Temp. Salida Agua</div>
+          <div class="val" id="mTemp">18 °C</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">Código / Falla</div>
+          <div class="val" id="mFault" style="color:#22c55e;">NORMAL</div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: TIRO NATURAL Y FORZADO + MANÓMETRO -->
-    <section id="tab2" class="tab-panel">
-      <div class="grid-2">
-        <div class="card">
-          <h2>2. Tiro Natural vs Tiro Forzado + Manómetro Columna de Agua</h2>
-          <div class="controls-row">
-            <button id="t2BtnTipo" class="ctrl-btn btn-primary" type="button">Tipo: TIRO FORZADO (220V)</button>
-            <button id="t2BtnAgua" class="ctrl-btn btn-off" type="button">Agua: CERRADA</button>
-            <button id="t2BtnGas" class="ctrl-btn btn-gas-open" type="button">Gas GLP: ABIERTA</button>
-            <button id="t2BtnFalla" class="ctrl-btn btn-warn" type="button">Falla Presostato/Tiro: NO</button>
-          </div>
-
-          <div class="metrics-grid">
-            <div class="metric-tile">
-              <div class="metric-label">Presión Dinámica</div>
-              <div class="metric-val" id="t2PressVal">0 mm c.a.</div>
-            </div>
-            <div class="metric-tile">
-              <div class="metric-label">Extractor / Presostato</div>
-              <div class="metric-val" id="t2ExtVal">DETENIDO / ABIERTO</div>
-            </div>
-            <div class="metric-tile">
-              <div class="metric-label">Estado Combustión</div>
-              <div class="metric-val" id="t2CombVal">APAGADO</div>
-            </div>
-          </div>
-
-          <div class="svg-stage">
-            <svg viewBox="0 0 600 290" aria-label="Manómetro en U y Cámara de Tiro">
-              <!-- Cámara calefón -->
-              <rect x="35" y="35" width="290" height="220" rx="10" fill="#111827" stroke="#475569" stroke-width="2"/>
-              <text x="180" y="58" fill="#e2e8f0" font-size="12" font-weight="bold" text-anchor="middle">CÁMARA DE COMBUSTIÓN Y EVACUACIÓN</text>
-              <circle id="t2FanCircle" cx="180" cy="95" r="22" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-              <text id="t2FanLabel" x="180" y="99" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">FAN OFF</text>
-              <rect id="t2BurnerRect" x="110" y="175" width="140" height="18" rx="4" fill="#475569"/>
-              <text id="t2BurnerLabel" x="180" y="188" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">QUEMADOR APAGADO</text>
-
-              <!-- Manómetro en U -->
-              <text x="465" y="42" fill="#cbd5e1" font-size="12" font-weight="bold" text-anchor="middle">MANÓMETRO EN U (GLP)</text>
-              <rect x="415" y="60" width="22" height="175" rx="8" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
-              <rect x="493" y="60" width="22" height="175" rx="8" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
-              <path d="M 426 224 L 426 248 L 504 248 L 504 224" fill="none" stroke="#94a3b8" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
-
-              <!-- Columnas líquidas -->
-              <rect id="t2ColLeft" x="417" y="150" width="18" height="96" fill="#22c55e"/>
-              <rect id="t2ColRight" x="495" y="150" width="18" height="96" fill="#22c55e"/>
-              <text id="t2ManoText" x="465" y="274" fill="#86efac" font-size="13" font-weight="bold" text-anchor="middle">0 mm c.a.</text>
-            </svg>
-          </div>
+    <!-- COLUMNA DERECHA: CONTROLES Y SIMULADOR DE FALLAS -->
+    <aside class="card">
+      <div>
+        <div class="section-title">
+          <span>Controles de Operación</span>
+          <span id="modeBadge" style="font-size:11px; color:#f59e0b;">TIRO NATURAL IONIZADO</span>
         </div>
 
-        <div class="card">
-          <h2>Lectura Manométrica y Diagnóstico (DS 66)</h2>
-          <div id="t2DiagBox" class="diag-box">
-            <strong>Listo:</strong> Abra agua para verificar arranque/presostato (en tiro forzado) o encendido directo (en tiro natural).
+        <div class="control-box">
+          <div class="slider-row">
+            <span>Apertura Llave Agua Caliente (Caudal)</span>
+            <strong id="lblFlow">0% (Cerrada)</strong>
           </div>
-          <ul class="steps-list">
-            <li><strong>Tiro Natural:</strong> Abre agua &rarr; microswitch &rarr; chispa y gas inmediato. Protegido por sensor de revoco en cortatiro.</li>
-            <li><strong>Tiro Forzado:</strong> Abre agua &rarr; microswitch &rarr; arranca extractor (barrido previo) &rarr; cierra presostato diferencial &rarr; chispa y gas.</li>
-            <li><strong>Presión GLP de referencia:</strong> ~280 mm c.a. nominal en servicio (si cae por debajo de ~230 mm c.a. al encender, revisar regulador, flexible o filtro).</li>
-          </ul>
+          <input type="range" id="rngFlow" min="0" max="100" value="0" oninput="onFlowChange(this.value)" />
+        </div>
+
+        <div class="control-box">
+          <div class="slider-row">
+            <span>Presión de Gas en Red (mbar)</span>
+            <strong id="lblGas">20 mbar (Nominal GLP/GN)</strong>
+          </div>
+          <input type="range" id="rngGas" min="0" max="35" value="20" oninput="onGasChange(this.value)" />
+        </div>
+
+        <div class="control-box">
+          <div class="slider-row">
+            <span>Temperatura Deseada (°C)</span>
+            <strong id="lblTarget">50 °C</strong>
+          </div>
+          <input type="range" id="rngTarget" min="35" max="65" value="50" oninput="onTargetChange(this.value)" />
         </div>
       </div>
-    </section>
 
-    <!-- TAB 3: TIRO INDUCIDO Y TIPO JUNKERS -->
-    <section id="tab3" class="tab-panel">
-      <div class="grid-2">
-        <div class="card">
-          <h2>3. Tiro Inducido y Control Electrónico Tipo Junkers</h2>
-          <div class="controls-row">
-            <button id="t3BtnEncender" class="ctrl-btn btn-on" type="button">Solicitar ACS (Abrir Grifo)</button>
-            <button id="t3BtnApagar" class="ctrl-btn btn-off" type="button">Cerrar Grifo</button>
-            <button id="t3BtnReset" class="ctrl-btn btn-primary" type="button">Reset / Rearme Módulo</button>
-          </div>
-
-          <div class="slider-group">
-            <div class="slider-header">
-              <span>Temperatura Consigna ACS (Selector)</span>
-              <strong id="t3ConsignaLabel">45 °C</strong>
-            </div>
-            <input id="t3ConsignaRange" type="range" min="35" max="60" step="1" value="45">
-          </div>
-
-          <div class="metrics-grid">
-            <div class="metric-tile">
-              <div class="metric-label">Etapa Secuencia</div>
-              <div class="metric-val" id="t3StageVal">ESPERA</div>
-            </div>
-            <div class="metric-tile">
-              <div class="metric-label">Modulación Gas</div>
-              <div class="metric-val" id="t3ModVal">0 %</div>
-            </div>
-            <div class="metric-tile">
-              <div class="metric-label">Temp. NTC Salida</div>
-              <div class="metric-val" id="t3NtcVal">18.0 °C</div>
-            </div>
-          </div>
-
-          <div class="svg-stage">
-            <svg viewBox="0 0 600 250" aria-label="Diagrama de Tiro Inducido y Modulación">
-              <rect x="30" y="30" width="540" height="190" rx="10" fill="#111827" stroke="#475569" stroke-width="2"/>
-              <text x="300" y="55" fill="#38bdf8" font-size="13" font-weight="bold" text-anchor="middle">LAZO CERRADO: TURBINA / NTC / VÁLVULA MODULANTE</text>
-
-              <rect x="65" y="85" width="140" height="65" rx="8" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
-              <text x="135" y="112" fill="#a5f3fc" font-size="11" font-weight="bold" text-anchor="middle">EXTRACCIÓN / TIRO</text>
-              <text id="t3SvgFan" x="135" y="132" fill="#f8fafc" font-size="11" text-anchor="middle">0 RPM</text>
-
-              <rect x="230" y="85" width="140" height="65" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
-              <text x="300" y="112" fill="#fde68a" font-size="11" font-weight="bold" text-anchor="middle">QUEMADOR / GAS</text>
-              <text id="t3SvgFlame" x="300" y="132" fill="#f8fafc" font-size="11" text-anchor="middle">0% MODULACIÓN</text>
-
-              <rect x="395" y="85" width="140" height="65" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
-              <text x="465" y="112" fill="#bbf7d0" font-size="11" font-weight="bold" text-anchor="middle">SENSOR NTC SALIDA</text>
-              <text id="t3SvgTemp" x="465" y="132" fill="#f8fafc" font-size="11" text-anchor="middle">18.0 °C</text>
-
-              <text id="t3SvgStatus" x="300" y="192" fill="#e2e8f0" font-size="12" font-weight="bold" text-anchor="middle">Estado: Sistema en reposo</text>
-            </svg>
-          </div>
+      <div>
+        <div class="section-title">
+          <span>Inyector de Fallas (Diagnóstico)</span>
+          <span style="font-size:11px; color:#94a3b8;">Haz clic para simular</span>
         </div>
 
-        <div class="card">
-          <h2>Diagnóstico Electrónico y Termostático</h2>
-          <div id="t3DiagBox" class="diag-box">
-            <strong>Reposo:</strong> Sin demanda de agua caliente. Ajuste la temperatura deseada y pulse <em>Solicitar ACS</em>.
-          </div>
-          <ul class="steps-list">
-            <li><strong>Pre-barrido y encendido:</strong> Verifica tiro/ventilación antes de liberar gas al quemador principal.</li>
-            <li><strong>Estabilización por NTC:</strong> Ajusta la modulación de llama a medida que el agua se acerca a la consigna.</li>
-            <li><strong>Protecciones térmicas:</strong> Si supera el límite de seguridad o falta detección de llama, bloquea y exige rearme.</li>
-          </ul>
+        <div class="fault-grid">
+          <button class="fault-chip" id="f-ion" onclick="toggleFault('ion')">1. Electrodo Ionización Sucio / Cortado</button>
+          <button class="fault-chip" id="f-spark" onclick="toggleFault('spark')">2. Sin Chispa de Encendido</button>
+          <button class="fault-chip" id="f-press" onclick="toggleFault('press')">3. Presostato / Extractor Bloqueado (TF)</button>
+          <button class="fault-chip" id="f-duct" onclick="toggleFault('duct')">4. Ducto Evacuación Obstruido</button>
+          <button class="fault-chip" id="f-ntc" onclick="toggleFault('ntc')">5. Sensor NTC / Sobretemperatura</button>
+          <button class="fault-chip" id="f-gas" onclick="toggleFault('gas')">6. Sin Suministro / Presión Gas Baja</button>
         </div>
       </div>
-    </section>
 
-    <!-- TAB 4: DIAGNÓSTICO & MULTÍMETRO -->
-    <section id="tab4" class="tab-panel">
-      <div class="grid-2">
-        <div class="card">
-          <h2>4. Simulador de Multímetro Digital (Diagnóstico Eléctrico)</h2>
-          <label for="t4EscalaSelect" class="note-small">Selector de Función / Escala</label>
-          <select id="t4EscalaSelect" class="sel-input">
-            <option value="DCV">V&#772; — Voltaje Continuo (Pilas / Módulo / Electroválvula)</option>
-            <option value="ACV">V~ — Voltaje Alterno (Alimentación 220V / Extractor)</option>
-            <option value="OHM">&Omega; — Continuidad / Resistencia (Microswitch / Bobina / NTC)</option>
-            <option value="UA">µA — Corriente de Ionización</option>
-          </select>
-
-          <label for="t4PuntoSelect" class="note-small">Punto de Medición en el Equipo</label>
-          <select id="t4PuntoSelect" class="sel-input">
-            <option value="pilas">Portapilas 3V (2x D en serie)</option>
-            <option value="microswitch">Contactos Microswitch de Flujo</option>
-            <option value="red220">Bornera Alimentación 220V AC (Tiro Forzado)</option>
-            <option value="ionizacion">Sonda de Ionización / Llama</option>
-          </select>
-
-          <div class="controls-row">
-            <button id="t4BtnEstado" class="ctrl-btn btn-on" type="button">Condición Equipo: OPERATIVO</button>
-          </div>
-
-          <div class="dmm-screen">
-            <div class="dmm-top">
-              <span id="t4DmmMode">DC V</span>
-              <span id="t4DmmPoint">PORTAPILAS 3V</span>
-            </div>
-            <div class="dmm-readout" id="t4DmmValue">3.02 V</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2>Guía de Medición en Terreno</h2>
-          <div id="t4DiagBox" class="diag-box">
-            <strong>Lectura normal:</strong> ~3.02 V DC en dos pilas alcalinas tipo D en buen estado (bajo ~2.4 V suele generar fallos de chispa o bloqueo).
-          </div>
-          <ul class="steps-list">
-            <li><strong>Pilas 3V:</strong> Medir en DCV con carga. Pilas agotadas caen de voltaje al exigir chispa.</li>
-            <li><strong>Microswitch:</strong> En escala &Omega; o continuidad, debe cerrar al circular agua sobre el umbral de encendido.</li>
-            <li><strong>Ionización (µA):</strong> Una llama estable y limpia genera corriente de ionización medible en microamperios.</li>
-          </ul>
+      <div>
+        <div class="section-title"><span>Guía Técnica de Falla</span></div>
+        <div class="diag-box" id="diagBox">
+          <span class="diag-code ok">SISTEMA OPERATIVO</span><br />
+          Sin fallas inyectadas. Al abrir agua caliente, el sensor de flujo activa el ciclo:
+          en <strong>Tiro Forzado</strong> primero arranca el extractor y cierra el presostato diferencial;
+          luego hay tren de chispa, apertura de electroválvula de gas y lectura de corriente de llama por <strong>ionización</strong> (&gt; 1.5 µA).
         </div>
       </div>
-    </section>
-
-    <!-- TAB 5: CIRCUITOS & LEY DE OHM -->
-    <section id="tab5" class="tab-panel">
-      <div class="grid-2">
-        <div class="card">
-          <h2>5. Calculadora y Simulador de Circuitos (Ley de Ohm &amp; Potencia)</h2>
-          <div class="slider-group">
-            <div class="slider-header">
-              <span>Voltaje Aplicado (V)</span>
-              <strong id="t5VoltLabel">12.0 V</strong>
-            </div>
-            <input id="t5VoltRange" type="range" min="1.5" max="240" step="0.5" value="12">
-          </div>
-
-          <div class="slider-group">
-            <div class="slider-header">
-              <span>Resistencia / Carga (&Omega;)</span>
-              <strong id="t5OhmLabel">24.0 &Omega;</strong>
-            </div>
-            <input id="t5OhmRange" type="range" min="2" max="500" step="1" value="24">
-          </div>
-
-          <div class="metrics-grid">
-            <div class="metric-tile">
-              <div class="metric-label">Corriente (I = V / R)</div>
-              <div class="metric-val" id="t5CurrVal">0.50 A</div>
-            </div>
-            <div class="metric-tile">
-              <div class="metric-label">Potencia (P = V &times; I)</div>
-              <div class="metric-val" id="t5PowVal">6.00 W</div>
-            </div>
-            <div class="metric-tile">
-              <div class="metric-label">Conductancia (G = 1 / R)</div>
-              <div class="metric-val" id="t5CondVal">0.0417 S</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2>Aplicación en Instalaciones y Diagnóstico</h2>
-          <div id="t5DiagBox" class="diag-box">
-            <strong>Relación directa:</strong> A resistencia constante, aumentar el voltaje eleva proporcionalmente la corriente y al cuadrado la potencia disipada.
-          </div>
-          <ul class="steps-list">
-            <li><strong>Fórmulas base:</strong> $I = rac{V}{R}$, $V = I \cdot R$ y $P = V \cdot I = rac{V^2}{R}$.</li>
-            <li><strong>Diagnóstico de bobinas y contactos:</strong> Una resistencia anormalmente alta en un contacto o conexión genera caída de tensión y calentamiento.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+    </aside>
   </main>
-</div>
 
-<script>
-(function () {
-  "use strict";
+  <script>
+    const canvas = document.getElementById("simCanvas");
+    const ctx = canvas.getContext("2d");
 
-  // Navegación por pestañas
-  const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
-  const tabPanels = Array.from(document.querySelectorAll(".tab-panel"));
+    const sim = {
+      mode: "natural", // 'natural' | 'forzado'
+      flow: 0,         // 0..100
+      gasMbar: 20,     // 0..35
+      targetTemp: 50,  // 35..65
+      waterTemp: 18,   // °C
+      ionUa: 0,        // µA
+      phase: "STANDBY",// STANDBY | PRE_PURGE | IGNITION | RUNNING | LOCKOUT
+      phaseTimer: 0,
+      lockoutReason: "",
+      fault: null,     // null | 'ion' | 'spark' | 'press' | 'duct' | 'ntc' | 'gas'
+      fanSpeed: 0,     // 0..1
+      sparkPulse: 0,
+      flamePower: 0,   // 0..1
+      particles: []
+    };
 
-  function activateTab(tabId) {
-    tabButtons.forEach((btn) => {
-      const isActive = btn.dataset.tab === tabId;
-      btn.classList.toggle("active", isActive);
-      btn.setAttribute("aria-selected", isActive ? "true" : "false");
-    });
-    tabPanels.forEach((panel) => {
-      panel.classList.toggle("active", panel.id === tabId);
-    });
-  }
+    const FAULT_INFO = {
+      ion: {
+        code: "E1 / FALLA IONIZACIÓN",
+        title: "Electrodo de ionización sucio, desplazado o cable cortado",
+        desc: "Hay chispa y llama inicial, pero el módulo no detecta corriente de ionización (queda en 0.0 µA). Por seguridad corta el gas tras unos segundos y bloquea el equipo.",
+        fix: "Limpiar con lija fina/scotch-brite el electrodo de ionización, revisar conexión a tierra del chasis y verificar continuidad del cable hacia la placa."
+      },
+      spark: {
+        code: "E2 / SIN CHISPA",
+        title: "Falla en bujía/electrodo de encendido o transformador de chispa",
+        desc: "No se genera arco eléctrico en el quemador durante la ventana de encendido. Sin ignición segura, la válvula de gas no debe mantenerse abierta.",
+        fix: "Revisar distancia de chispa (3–4 mm), cerámica fisurada, cable de alta tensión o salida del módulo de encendido."
+      },
+      press: {
+        code: "E3 / PRESOSTATO AIRE",
+        title: "Presostato diferencial no cierra / extractor detenido (Tiro Forzado)",
+        desc: "En calefón de tiro forzado, el presostato verifica que el extractor mueva aire y evacúe gases antes de habilitar chispa y gas. Si no conmuta, bloquea el encendido.",
+        fix: "Comprobar giro del ventilador extractor, mangueras de silicona del presostato sin obstrucción o condensado, y contacto del presostato."
+      },
+      duct: {
+        code: "E4 / OBSTRUCCIÓN DUCTO",
+        title: "Ducto de evacuación de gases obstruido o mal tiro",
+        desc: "La salida de gases de combustión está restringida. En tiro forzado impide tiro/presión correcta; en tiro natural provoca acumulación de gases y riesgo de revoco.",
+        fix: "Despejar ducto, sombrerete o terminal exterior, verificar pendientes/tramos y asegurar ventilación reglamentaria."
+      },
+      ntc: {
+        code: "E5 / SOBRETEMPERATURA",
+        title: "Sensor NTC alterado o límite térmico activado (> 82 °C)",
+        desc: "El sensor de temperatura reporta lectura anómala o el agua supera el umbral de seguridad térmica, cortando la combustión para evitar ebullición o daños al intercambiador.",
+        fix: "Medir resistencia del sensor NTC según tabla del fabricante, revisar incrustación/caudal del serpentín y comprobar termostato de límite."
+      },
+      gas: {
+        code: "E6 / SIN GAS / BAJA PRESIÓN",
+        title: "Corte de suministro o presión de gas insuficiente",
+        desc: "La presión en admisión es muy baja o nula (< 10 mbar), impidiendo formar llama estable o encender el quemador.",
+        fix: "Verificar llave de paso abierta, regulador en buen estado, suministro de cilindro/red y presión dinámica en admisión."
+      }
+    };
 
-  tabButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activateTab(btn.dataset.tab);
-    });
-  });
+    // Crear partículas para animación de flujos
+    for (let i = 0; i < 65; i++) {
+      sim.particles.push({ t: Math.random(), speed: 0.004 + Math.random() * 0.005, offset: (Math.random() - 0.5) * 8 });
+    }
 
-  // Estado Pestaña 1: Ionizado Básico
-  const t1 = {
-    pilasOk: true,
-    gasOpen: true,
-    aguaOpen: false,
-    caudal: 0,
-    fallaIdx: 0,
-    temp: 15.0,
-    ion: 0.0
-  };
-  const t1Fallas = [
-    "Falla: Ninguna",
-    "Falla: Sin Gas / Llave Cerrada",
-    "Falla: Sonda Ionización Sucia"
-  ];
+    function setMode(mode) {
+      sim.mode = mode;
+      document.getElementById("btnNatural").classList.toggle("active", mode === "natural");
+      document.getElementById("btnForzado").classList.toggle("active", mode === "forzado");
+      document.getElementById("modeBadge").textContent =
+        mode === "natural" ? "TIRO NATURAL IONIZADO" : "TIRO FORZADO";
+      if (sim.fault === "press" && mode === "natural") {
+        sim.fault = null;
+        updateFaultButtons();
+      }
+      resetSim();
+    }
 
-  const t1BtnPilas = document.getElementById("t1BtnPilas");
-  const t1BtnGas = document.getElementById("t1BtnGas");
-  const t1BtnAgua = document.getElementById("t1BtnAgua");
-  const t1BtnFalla = document.getElementById("t1BtnFalla");
-  const t1CaudalRange = document.getElementById("t1CaudalRange");
-  const t1CaudalLabel = document.getElementById("t1CaudalLabel");
-  const t1IonVal = document.getElementById("t1IonVal");
-  const t1TempVal = document.getElementById("t1TempVal");
-  const t1ModVal = document.getElementById("t1ModVal");
-  const t1DiagBox = document.getElementById("t1DiagBox");
-  const t1FlameGroup = document.getElementById("t1FlameGroup");
-  const t1SparkDot = document.getElementById("t1SparkDot");
-  const t1ModSvgText = document.getElementById("t1ModSvgText");
-  const t1SwitchSvgText = document.getElementById("t1SwitchSvgText");
-
-  function renderTab1() {
-    t1BtnPilas.textContent = t1.pilasOk ? "Pilas 3V (D): CON CARGA (3.0 V)" : "Pilas 3V (D): AGOTADAS (1.6 V)";
-    t1BtnPilas.className = "ctrl-btn " + (t1.pilasOk ? "btn-on" : "btn-danger");
-
-    t1BtnGas.textContent = t1.gasOpen ? "Llave Gas: ABIERTA" : "Llave Gas: CERRADA";
-    t1BtnGas.className = "ctrl-btn " + (t1.gasOpen ? "btn-gas-open" : "btn-gas-closed");
-
-    t1BtnAgua.textContent = t1.aguaOpen ? "Grifo Agua Caliente: ABIERTO" : "Grifo Agua Caliente: CERRADO";
-    t1BtnAgua.className = "ctrl-btn " + (t1.aguaOpen ? "btn-on" : "btn-off");
-
-    t1BtnFalla.textContent = t1Fallas[t1.fallaIdx];
-    t1BtnFalla.className = "ctrl-btn " + (t1.fallaIdx === 0 ? "btn-warn" : "btn-danger");
-
-    t1CaudalLabel.textContent = t1.caudal.toFixed(1) + " L/min (Umbral: 2.5 L/min)";
-
-    const switchClosed = t1.aguaOpen && t1.caudal >= 2.5;
-    t1SwitchSvgText.textContent = switchClosed ? "Switch: CERRADO" : "Switch: ABIERTO";
-
-    let flameOn = false;
-    let sparkOn = false;
-    let modLabel = "REPOSO";
-    let diagClass = "diag-box";
-    let diagHtml = "<strong>En reposo:</strong> Grifo cerrado o caudal bajo umbral. El microswitch permanece abierto.";
-
-    if (switchClosed) {
-      if (!t1.pilasOk) {
-        modLabel = "SIN VOLTAJE";
-        diagClass = "diag-box err";
-        diagHtml = "<strong>Falla de alimentación:</strong> Microswitch cerrado por caudal, pero pilas insuficientes para activar módulo y chispa.";
-      } else if (t1.fallaIdx === 1 || !t1.gasOpen) {
-        sparkOn = true;
-        modLabel = "CHISPA / SIN GAS";
-        diagClass = "diag-box warn";
-        diagHtml = "<strong>Sin encendido:</strong> Hay chispa y demanda de agua, pero no llega gas al quemador (llave cerrada o falla de suministro).";
-      } else if (t1.fallaIdx === 2) {
-        flameOn = true;
-        sparkOn = true;
-        modLabel = "SIN IONIZACIÓN";
-        diagClass = "diag-box err";
-        diagHtml = "<strong>Falla de ionización:</strong> Hay llama inicial, pero la corriente de ionización es insuficiente y el módulo bloquea/reintenta.";
-      } else {
-        flameOn = true;
-        sparkOn = false;
-        modLabel = "LLAMA ACTIVA";
-        diagClass = "diag-box";
-        diagHtml = "<strong>Operación normal:</strong> Llama estable detectada por ionización y calentamiento activo del agua sanitaria.";
+    function onFlowChange(v) {
+      sim.flow = Number(v);
+      document.getElementById("lblFlow").textContent =
+        sim.flow === 0 ? "0% (Cerrada)" : `${sim.flow}% (${sim.flow < 35 ? "Caudal bajo" : sim.flow < 75 ? "Caudal medio" : "Caudal alto"})`;
+      if (sim.flow > 0 && sim.phase === "STANDBY" && !sim.lockoutReason) {
+        startSequence();
+      } else if (sim.flow === 0 && sim.phase !== "LOCKOUT") {
+        sim.phase = "STANDBY";
+        sim.phaseTimer = 0;
+        sim.flamePower = 0;
+        sim.ionUa = 0;
       }
     }
 
-    t1.ion = flameOn ? (t1.fallaIdx === 2 ? 0.2 : 3.8) : 0.0;
-    const targetTemp = flameOn ? Math.min(62, 18 + (11 - Math.min(10, t1.caudal)) * 2.8) : 15.0;
-    t1.temp += (targetTemp - t1.temp) * 0.25;
-
-    t1IonVal.textContent = t1.ion.toFixed(1) + " µA";
-    t1TempVal.textContent = t1.temp.toFixed(1) + " °C";
-    t1ModVal.textContent = modLabel;
-    t1ModSvgText.textContent = modLabel;
-    t1FlameGroup.setAttribute("opacity", flameOn ? "1" : "0");
-    t1SparkDot.setAttribute("opacity", sparkOn ? "1" : "0");
-    t1DiagBox.className = diagClass;
-    t1DiagBox.innerHTML = diagHtml;
-  }
-
-  t1BtnPilas.addEventListener("click", () => { t1.pilasOk = !t1.pilasOk; renderTab1(); });
-  t1BtnGas.addEventListener("click", () => { t1.gasOpen = !t1.gasOpen; renderTab1(); });
-  t1BtnAgua.addEventListener("click", () => {
-    t1.aguaOpen = !t1.aguaOpen;
-    if (t1.aguaOpen && Number(t1CaudalRange.value) < 2.5) {
-      t1CaudalRange.value = "5.0";
-      t1.caudal = 5.0;
-    } else if (!t1.aguaOpen) {
-      t1CaudalRange.value = "0";
-      t1.caudal = 0;
+    function onGasChange(v) {
+      sim.gasMbar = Number(v);
+      document.getElementById("lblGas").textContent =
+        sim.gasMbar < 10 ? `${sim.gasMbar} mbar (Baja / Sin gas)` : `${sim.gasMbar} mbar (Nominal GLP/GN)`;
     }
-    renderTab1();
-  });
-  t1BtnFalla.addEventListener("click", () => { t1.fallaIdx = (t1.fallaIdx + 1) % t1Fallas.length; renderTab1(); });
-  t1CaudalRange.addEventListener("input", () => {
-    t1.caudal = Number(t1CaudalRange.value);
-    t1.aguaOpen = t1.caudal > 0;
-    renderTab1();
-  });
 
-  // Estado Pestaña 2: Tiro Natural y Forzado + Manómetro
-  const t2 = {
-    forzado: true,
-    aguaOpen: false,
-    gasOpen: true,
-    fallaPresostato: false
-  };
+    function onTargetChange(v) {
+      sim.targetTemp = Number(v);
+      document.getElementById("lblTarget").textContent = `${sim.targetTemp} °C`;
+    }
 
-  const t2BtnTipo = document.getElementById("t2BtnTipo");
-  const t2BtnAgua = document.getElementById("t2BtnAgua");
-  const t2BtnGas = document.getElementById("t2BtnGas");
-  const t2BtnFalla = document.getElementById("t2BtnFalla");
-  const t2PressVal = document.getElementById("t2PressVal");
-  const t2ExtVal = document.getElementById("t2ExtVal");
-  const t2CombVal = document.getElementById("t2CombVal");
-  const t2DiagBox = document.getElementById("t2DiagBox");
-  const t2FanLabel = document.getElementById("t2FanLabel");
-  const t2BurnerRect = document.getElementById("t2BurnerRect");
-  const t2BurnerLabel = document.getElementById("t2BurnerLabel");
-  const t2ColLeft = document.getElementById("t2ColLeft");
-  const t2ColRight = document.getElementById("t2ColRight");
-  const t2ManoText = document.getElementById("t2ManoText");
+    function toggleFault(fKey) {
+      if (fKey === "press" && sim.mode === "natural") {
+        setMode("forzado");
+      }
+      sim.fault = sim.fault === fKey ? null : fKey;
+      sim.lockoutReason = "";
+      updateFaultButtons();
+      updateDiagBox();
+      if (sim.flow > 0) startSequence();
+    }
 
-  function renderTab2() {
-    t2BtnTipo.textContent = t2.forzado ? "Tipo: TIRO FORZADO (220V)" : "Tipo: TIRO NATURAL";
-    t2BtnAgua.textContent = t2.aguaOpen ? "Agua: ABIERTA" : "Agua: CERRADA";
-    t2BtnAgua.className = "ctrl-btn " + (t2.aguaOpen ? "btn-on" : "btn-off");
-    t2BtnGas.textContent = t2.gasOpen ? "Gas GLP: ABIERTA" : "Gas GLP: CERRADA";
-    t2BtnGas.className = "ctrl-btn " + (t2.gasOpen ? "btn-gas-open" : "btn-gas-closed");
-    t2BtnFalla.textContent = t2.fallaPresostato ? "Falla Presostato/Tiro: SÍ" : "Falla Presostato/Tiro: NO";
-    t2BtnFalla.className = "ctrl-btn " + (t2.fallaPresostato ? "btn-danger" : "btn-warn");
-
-    let encendido = false;
-    let extTexto = t2.forzado ? "DETENIDO / ABIERTO" : "TIRO NATURAL";
-    let presion = 0;
-    let diagClass = "diag-box";
-    let diagHtml = "<strong>Listo:</strong> Abra agua para observar el ciclo y la lectura en el manómetro.";
-
-    if (t2.aguaOpen) {
-      if (t2.forzado) {
-        if (t2.fallaPresostato) {
-          extTexto = "EXTRACTOR ON / PRESOSTATO ABIERTO";
-          diagClass = "diag-box err";
-          diagHtml = "<strong>Bloqueo por tiro/presostato:</strong> El extractor gira, pero el presostato diferencial no cierra y bloquea el paso de gas.";
-        } else if (!t2.gasOpen) {
-          extTexto = "EXTRACTOR ON / PRESOSTATO OK";
-          diagClass = "diag-box warn";
-          diagHtml = "<strong>Sin gas en quemador:</strong> Presostato cerrado, pero la llave de gas GLP está cerrada.";
-        } else {
-          encendido = true;
-          extTexto = "EXTRACTOR ON / PRESOSTATO OK";
-          presion = 280;
-          diagClass = "diag-box";
-          diagHtml = "<strong>Tiro forzado operando:</strong> Extractor activo, presostato cerrado y quemador encendido a ~280 mm c.a.";
-        }
+    function repairAll() {
+      sim.fault = null;
+      sim.lockoutReason = "";
+      updateFaultButtons();
+      updateDiagBox();
+      if (sim.flow > 0) {
+        startSequence();
       } else {
-        if (t2.fallaPresostato) {
-          diagClass = "diag-box err";
-          diagHtml = "<strong>Revoco en cortatiro:</strong> Obstrucción o revoco de gases en conducto de tiro natural.";
-        } else if (!t2.gasOpen) {
-          diagClass = "diag-box warn";
-          diagHtml = "<strong>Sin gas:</strong> Demanda de agua activa sin apertura de gas GLP.";
-        } else {
-          encendido = true;
-          presion = 280;
-          diagClass = "diag-box";
-          diagHtml = "<strong>Tiro natural operando:</strong> Encendido directo con evacuación por convección natural (~280 mm c.a.).";
+        sim.phase = "STANDBY";
+      }
+    }
+
+    function resetSim() {
+      sim.fault = null;
+      sim.lockoutReason = "";
+      sim.phase = "STANDBY";
+      sim.phaseTimer = 0;
+      sim.flamePower = 0;
+      sim.ionUa = 0;
+      sim.waterTemp = 18;
+      document.getElementById("rngFlow").value = 0;
+      onFlowChange(0);
+      updateFaultButtons();
+      updateDiagBox();
+    }
+
+    function updateFaultButtons() {
+      Object.keys(FAULT_INFO).forEach((k) => {
+        const el = document.getElementById("f-" + k);
+        if (el) el.classList.toggle("active-fault", sim.fault === k);
+      });
+    }
+
+    function updateDiagBox() {
+      const box = document.getElementById("diagBox");
+      if (!sim.fault) {
+        box.innerHTML = `<span class="diag-code ok">SISTEMA OPERATIVO</span><br />
+          Sin fallas inyectadas. Al abrir agua caliente, el sensor de flujo activa el ciclo:
+          en <strong>Tiro Forzado</strong> primero arranca el extractor y cierra el presostato diferencial;
+          luego hay tren de chispa, apertura de electroválvula de gas y lectura de corriente de llama por <strong>ionización</strong> (&gt; 1.5 µA).`;
+        return;
+      }
+      const info = FAULT_INFO[sim.fault];
+      box.innerHTML = `<span class="diag-code">${info.code}</span><br />
+        <strong>${info.title}</strong><br />
+        ${info.desc}<br />
+        <span style="color:#7dd3fc;"><strong>Acción técnica:</strong> ${info.fix}</span>`;
+    }
+
+    function startSequence() {
+      sim.lockoutReason = "";
+      sim.phaseTimer = 0;
+      sim.phase = sim.mode === "forzado" ? "PRE_PURGE" : "IGNITION";
+    }
+
+    function triggerLockout(reasonText) {
+      sim.phase = "LOCKOUT";
+      sim.lockoutReason = reasonText;
+      sim.flamePower = 0;
+      sim.ionUa = 0;
+    }
+
+    function stepSimulation(dt) {
+      const hasWater = sim.flow > 5;
+      const gasOk = sim.gasMbar >= 10;
+
+      // Velocidad del extractor
+      let targetFan = 0;
+      if (sim.mode === "forzado") {
+        if (sim.fault === "press") {
+          targetFan = hasWater ? 0.15 : 0;
+        } else if (hasWater && sim.phase !== "LOCKOUT") {
+          targetFan = 1;
         }
       }
-    }
+      sim.fanSpeed += (targetFan - sim.fanSpeed) * Math.min(1, dt * 5);
 
-    t2PressVal.textContent = presion + " mm c.a.";
-    t2ExtVal.textContent = extTexto;
-    t2CombVal.textContent = encendido ? "ENCENDIDO" : "APAGADO";
-    t2FanLabel.textContent = (t2.forzado && t2.aguaOpen) ? "FAN ON" : "FAN OFF";
-    t2BurnerRect.setAttribute("fill", encendido ? "#ea580c" : "#475569");
-    t2BurnerLabel.textContent = encendido ? "QUEMADOR ENCENDIDO" : "QUEMADOR APAGADO";
+      if (!hasWater && sim.phase !== "LOCKOUT") {
+        sim.phase = "STANDBY";
+        sim.flamePower = Math.max(0, sim.flamePower - dt * 3);
+        sim.ionUa = Math.max(0, sim.ionUa - dt * 15);
+      } else if (hasWater && sim.phase !== "LOCKOUT") {
+        sim.phaseTimer += dt;
 
-    // Desnivel visual en columnas del manómetro en U
-    const delta = encendido ? 28 : 0;
-    t2ColLeft.setAttribute("y", String(150 - delta));
-    t2ColLeft.setAttribute("height", String(96 + delta));
-    t2ColRight.setAttribute("y", String(150 + delta));
-    t2ColRight.setAttribute("height", String(Math.max(20, 96 - delta)));
-    t2ManoText.textContent = presion + " mm c.a.";
-    t2DiagBox.className = diagClass;
-    t2DiagBox.innerHTML = diagHtml;
-  }
+        // Falla NTC inmediata si se inyecta
+        if (sim.fault === "ntc" && sim.phaseTimer > 1.2) {
+          triggerLockout("Sobretemperatura / NTC (E5)");
+        } else if (sim.phase === "PRE_PURGE") {
+          sim.sparkPulse = 0;
+          sim.flamePower = 0;
+          sim.ionUa = 0;
+          if (sim.fault === "press" && sim.phaseTimer > 2.2) {
+            triggerLockout("Presostato Aire Abierto (E3)");
+          } else if (sim.fault === "duct" && sim.phaseTimer > 2.4) {
+            triggerLockout("Ducto Obstruido (E4)");
+          } else if (sim.phaseTimer >= 1.6) {
+            sim.phase = "IGNITION";
+            sim.phaseTimer = 0;
+          }
+        } else if (sim.phase === "IGNITION") {
+          sim.sparkPulse = sim.fault === "spark" ? 0 : (Math.sin(sim.phaseTimer * 35) > 0 ? 1 : 0.2);
 
-  t2BtnTipo.addEventListener("click", () => { t2.forzado = !t2.forzado; renderTab2(); });
-  t2BtnAgua.addEventListener("click", () => { t2.aguaOpen = !t2.aguaOpen; renderTab2(); });
-  t2BtnGas.addEventListener("click", () => { t2.gasOpen = !t2.gasOpen; renderTab2(); });
-  t2BtnFalla.addEventListener("click", () => { t2.fallaPresostato = !t2.fallaPresostato; renderTab2(); });
+          if (sim.fault === "spark" && sim.phaseTimer > 2.5) {
+            triggerLockout("Sin Chispa de Encendido (E2)");
+          } else if (!gasOk && sim.phaseTimer > 2.2) {
+            triggerLockout("Baja Presión / Sin Gas (E6)");
+          } else if (sim.fault !== "spark" && gasOk && sim.phaseTimer >= 0.9) {
+            sim.phase = "RUNNING";
+            sim.phaseTimer = 0;
+          }
+        } else if (sim.phase === "RUNNING") {
+          sim.sparkPulse = 0;
+          if (!gasOk) {
+            triggerLockout("Corte de Gas / Baja Presión (E6)");
+          } else if (sim.fault === "duct" && sim.phaseTimer > 2.2) {
+            triggerLockout("Revoco / Ducto Obstruido (E4)");
+          } else if (sim.fault === "ion" && sim.phaseTimer > 2.8) {
+            triggerLockout("Falla Detección Ionización (E1)");
+          } else {
+            const ductFactor = sim.fault === "duct" ? 0.55 : 1;
+            const flowFactor = 0.55 + (sim.flow / 100) * 0.45;
+            sim.flamePower = Math.min(1, sim.flamePower + dt * 2.5) * ductFactor * flowFactor;
 
-  // Estado Pestaña 3: Tiro Inducido y Tipo Junkers
-  const t3 = {
-    activo: false,
-    consigna: 45,
-    temp: 18.0
-  };
-  const t3BtnEncender = document.getElementById("t3BtnEncender");
-  const t3BtnApagar = document.getElementById("t3BtnApagar");
-  const t3BtnReset = document.getElementById("t3BtnReset");
-  const t3ConsignaRange = document.getElementById("t3ConsignaRange");
-  const t3ConsignaLabel = document.getElementById("t3ConsignaLabel");
-  const t3StageVal = document.getElementById("t3StageVal");
-  const t3ModVal = document.getElementById("t3ModVal");
-  const t3NtcVal = document.getElementById("t3NtcVal");
-  const t3SvgFan = document.getElementById("t3SvgFan");
-  const t3SvgFlame = document.getElementById("t3SvgFlame");
-  const t3SvgTemp = document.getElementById("t3SvgTemp");
-  const t3SvgStatus = document.getElementById("t3SvgStatus");
-  const t3DiagBox = document.getElementById("t3DiagBox");
-
-  function renderTab3() {
-    t3ConsignaLabel.textContent = t3.consigna + " °C";
-    if (t3.activo) {
-      t3.temp += (t3.consigna - t3.temp) * 0.35;
-      const diff = Math.max(0, t3.consigna - t3.temp);
-      const modPct = Math.min(100, Math.max(25, Math.round(25 + diff * 4)));
-      t3StageVal.textContent = "MODULANDO";
-      t3ModVal.textContent = modPct + " %";
-      t3SvgFan.textContent = "2.150 RPM";
-      t3SvgFlame.textContent = modPct + "% MODULACIÓN";
-      t3SvgStatus.textContent = "Estado: Control modulante estabilizando ACS a " + t3.consigna + " °C";
-      t3DiagBox.className = "diag-box";
-      t3DiagBox.innerHTML = "<strong>En servicio:</strong> El controlador ajusta la modulación del quemador según la lectura del sensor NTC.";
-    } else {
-      t3.temp += (18.0 - t3.temp) * 0.25;
-      t3StageVal.textContent = "ESPERA";
-      t3ModVal.textContent = "0 %";
-      t3SvgFan.textContent = "0 RPM";
-      t3SvgFlame.textContent = "0% MODULACIÓN";
-      t3SvgStatus.textContent = "Estado: Sistema en reposo";
-      t3DiagBox.className = "diag-box";
-      t3DiagBox.innerHTML = "<strong>Reposo:</strong> Sin demanda de agua caliente. Ajuste la temperatura deseada y pulse <em>Solicitar ACS</em>.";
-    }
-    t3NtcVal.textContent = t3.temp.toFixed(1) + " °C";
-    t3SvgTemp.textContent = t3.temp.toFixed(1) + " °C";
-  }
-
-  t3BtnEncender.addEventListener("click", () => { t3.activo = true; renderTab3(); });
-  t3BtnApagar.addEventListener("click", () => { t3.activo = false; renderTab3(); });
-  t3BtnReset.addEventListener("click", () => { t3.activo = false; t3.temp = 18.0; renderTab3(); });
-  t3ConsignaRange.addEventListener("input", () => { t3.consigna = Number(t3ConsignaRange.value); renderTab3(); });
-
-  // Estado Pestaña 4: Diagnóstico & Multímetro
-  const t4 = {
-    escala: "DCV",
-    punto: "pilas",
-    operativo: true
-  };
-  const t4EscalaSelect = document.getElementById("t4EscalaSelect");
-  const t4PuntoSelect = document.getElementById("t4PuntoSelect");
-  const t4BtnEstado = document.getElementById("t4BtnEstado");
-  const t4DmmMode = document.getElementById("t4DmmMode");
-  const t4DmmPoint = document.getElementById("t4DmmPoint");
-  const t4DmmValue = document.getElementById("t4DmmValue");
-  const t4DiagBox = document.getElementById("t4DiagBox");
-
-  function renderTab4() {
-    t4BtnEstado.textContent = t4.operativo ? "Condición Equipo: OPERATIVO" : "Condición Equipo: CON FALLA";
-    t4BtnEstado.className = "ctrl-btn " + (t4.operativo ? "btn-on" : "btn-danger");
-    t4DmmMode.textContent = t4.escala;
-    t4DmmPoint.textContent = t4.punto.toUpperCase();
-
-    let lectura = "0.00";
-    let unidad = "";
-    let nota = "";
-
-    if (t4.escala === "DCV") {
-      unidad = " V";
-      if (t4.punto === "pilas") {
-        lectura = t4.operativo ? "3.04" : "1.52";
-        nota = t4.operativo ? "Voltaje nominal saludable en dos pilas de 1.5 V." : "Caída de tensión crítica en pilas: probable falla de chispa o bloqueo.";
-      } else if (t4.punto === "microswitch") {
-        lectura = t4.operativo ? "3.01" : "0.00";
-        nota = t4.operativo ? "Señal presente al cerrar el contacto." : "Sin señal al módulo cuando debería haber demanda.";
-      } else {
-        lectura = t4.operativo ? "0.02" : "0.00";
-        nota = "Lectura de referencia en DCV sobre el punto seleccionado.";
+            if (sim.fault === "ion") {
+              sim.ionUa = 0;
+            } else {
+              const targetIon = (3.4 + sim.flamePower * 2.8) + (Math.random() - 0.5) * 0.25;
+              sim.ionUa += (targetIon - sim.ionUa) * Math.min(1, dt * 6);
+            }
+          }
+        }
       }
-    } else if (t4.escala === "ACV") {
-      unidad = " V~";
-      lectura = t4.punto === "red220" ? (t4.operativo ? "224.0" : "0.0") : "0.0";
-      nota = t4.punto === "red220" && t4.operativo ? "Alimentación alterna nominal presente en bornera." : "Sin tensión alterna en el punto medido.";
-    } else if (t4.escala === "OHM") {
-      unidad = " Ω";
-      lectura = t4.operativo ? "0.2" : "OL";
-      nota = t4.operativo ? "Continuidad baja resistencia en circuito cerrado." : "Circuito abierto (OL) o resistencia fuera de rango.";
-    } else {
-      unidad = " µA";
-      lectura = (t4.punto === "ionizacion" && t4.operativo) ? "3.8" : "0.0";
-      nota = (t4.punto === "ionizacion" && t4.operativo) ? "Corriente de ionización estable sobre el umbral de detección." : "Sin corriente de ionización detectable.";
+
+      if (sim.phase === "LOCKOUT") {
+        sim.flamePower = Math.max(0, sim.flamePower - dt * 4);
+        sim.ionUa = Math.max(0, sim.ionUa - dt * 15);
+        sim.sparkPulse = 0;
+      }
+
+      // Temperatura del agua
+      const ambient = 18;
+      if (hasWater) {
+        const heating = sim.flamePower * (68 / (0.35 + (sim.flow / 100) * 1.1));
+        const desiredCap = sim.fault === "ntc" ? 94 : sim.targetTemp + 4;
+        const targetWater = Math.min(desiredCap, ambient + heating);
+        sim.waterTemp += (targetWater - sim.waterTemp) * Math.min(1, dt * 1.4);
+      } else {
+        sim.waterTemp += (ambient - sim.waterTemp) * Math.min(1, dt * 0.7);
+      }
+
+      // Avanzar partículas
+      const flowSpeed = (sim.flow / 100) * 0.8 + (sim.flamePower > 0.05 ? 0.35 : 0);
+      sim.particles.forEach((p) => {
+        p.t += p.speed * (0.3 + flowSpeed * 1.6);
+        if (p.t > 1) p.t -= 1;
+      });
+
+      updateHUD();
     }
 
-    t4DmmValue.textContent = lectura + unidad;
-    t4DiagBox.className = t4.operativo ? "diag-box" : "diag-box err";
-    t4DiagBox.innerHTML = "<strong>Diagnóstico (" + t4.escala + "):</strong> " + nota;
-  }
+    function updateHUD() {
+      const mState = document.getElementById("mState");
+      const mIon = document.getElementById("mIon");
+      const mTemp = document.getElementById("mTemp");
+      const mFault = document.getElementById("mFault");
+      const bannerText = document.getElementById("statusText");
+      const dot = document.getElementById("statusDot");
 
-  t4EscalaSelect.addEventListener("change", () => { t4.escala = t4EscalaSelect.value; renderTab4(); });
-  t4PuntoSelect.addEventListener("change", () => { t4.punto = t4PuntoSelect.value; renderTab4(); });
-  t4BtnEstado.addEventListener("click", () => { t4.operativo = !t4.operativo; renderTab4(); });
+      mState.textContent = sim.phase;
+      mIon.textContent = `${sim.ionUa.toFixed(1)} µA`;
+      mTemp.textContent = `${Math.round(sim.waterTemp)} °C`;
+      mTemp.style.color = sim.waterTemp > 65 ? "#ef4444" : sim.waterTemp > 35 ? "#fb923c" : "#38bdf8";
 
-  // Estado Pestaña 5: Circuitos & Ley de Ohm
-  const t5VoltRange = document.getElementById("t5VoltRange");
-  const t5OhmRange = document.getElementById("t5OhmRange");
-  const t5VoltLabel = document.getElementById("t5VoltLabel");
-  const t5OhmLabel = document.getElementById("t5OhmLabel");
-  const t5CurrVal = document.getElementById("t5CurrVal");
-  const t5PowVal = document.getElementById("t5PowVal");
-  const t5CondVal = document.getElementById("t5CondVal");
+      if (sim.phase === "LOCKOUT") {
+        mState.style.color = "#ef4444";
+        mFault.textContent = sim.fault ? sim.fault.toUpperCase() : "BLOQUEO";
+        mFault.style.color = "#ef4444";
+        dot.className = "dot err";
+        bannerText.innerHTML = `<strong>BLOQUEO DE SEGURIDAD:</strong> ${sim.lockoutReason}. Revise la guía técnica a la derecha y pulse <strong>Reparar Falla</strong> o <strong>Reiniciar</strong>.`;
+      } else if (sim.phase === "RUNNING") {
+        mState.style.color = "#22c55e";
+        mFault.textContent = sim.fault ? sim.fault.toUpperCase() : "OK";
+        mFault.style.color = sim.fault ? "#eab308" : "#22c55e";
+        dot.className = "dot ok";
+        bannerText.innerHTML = `<strong>COMBUSTIÓN ESTABLE:</strong> Llama activa con ionización de <strong>${sim.ionUa.toFixed(1)} µA</strong> y salida de agua a <strong>${Math.round(sim.waterTemp)} °C</strong>.`;
+      } else if (sim.phase === "PRE_PURGE" || sim.phase === "IGNITION") {
+        mState.style.color = "#eab308";
+        mFault.textContent = sim.fault ? sim.fault.toUpperCase() : "ENCENDIENDO";
+        mFault.style.color = "#eab308";
+        dot.className = "dot warn";
+        bannerText.innerHTML = sim.phase === "PRE_PURGE"
+          ? `<strong>PRE-BARRIDO (TIRO FORZADO):</strong> Extractor ventilando ducto y verificando presostato diferencial...`
+          : `<strong>SECUENCIA DE ENCENDIDO:</strong> Generando chispa y comprobando apertura de gas e ionización...`;
+      } else {
+        mState.style.color = "#38bdf8";
+        mFault.textContent = sim.fault ? sim.fault.toUpperCase() : "NORMAL";
+        mFault.style.color = sim.fault ? "#eab308" : "#22c55e";
+        dot.className = "dot warn";
+        bannerText.innerHTML = `<strong>STANDBY:</strong> Deslice <em>Apertura Llave Agua Caliente</em> para iniciar la simulación en modo <strong>${sim.mode === "natural" ? "Tiro Natural Ionizado" : "Tiro Forzado"}</strong>.`;
+      }
+    }
 
-  function renderTab5() {
-    const v = Number(t5VoltRange.value);
-    const r = Math.max(0.1, Number(t5OhmRange.value));
-    const i = v / r;
-    const p = v * i;
-    const g = 1 / r;
+    function drawPipe(points, color, width = 8) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      points.forEach(([x, y], idx) => {
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.restore();
+    }
 
-    t5VoltLabel.textContent = v.toFixed(1) + " V";
-    t5OhmLabel.innerHTML = r.toFixed(1) + " &Omega;";
-    t5CurrVal.textContent = i.toFixed(2) + " A";
-    t5PowVal.textContent = p.toFixed(2) + " W";
-    t5CondVal.textContent = g.toFixed(4) + " S";
-  }
+    function drawParticlesAlong(points, color, radius = 3.2) {
+      if (points.length < 2) return;
+      // Calcular longitudes de segmentos
+      const segs = [];
+      let total = 0;
+      for (let i = 0; i < points.length - 1; i++) {
+        const dx = points[i + 1][0] - points[i][0];
+        const dy = points[i + 1][1] - points[i][1];
+        const len = Math.hypot(dx, dy);
+        segs.push({ x1: points[i][0], y1: points[i][1], x2: points[i + 1][0], y2: points[i + 1][1], len });
+        total += len;
+      }
 
-  t5VoltRange.addEventListener("input", renderTab5);
-  t5OhmRange.addEventListener("input", renderTab5);
+      ctx.save();
+      ctx.fillStyle = color;
+      sim.particles.forEach((p, idx) => {
+        if (idx % 2 === 0 && color === "#f59e0b" && sim.flamePower <= 0.02) return;
+        let dist = p.t * total;
+        for (const s of segs) {
+          if (dist <= s.len || s === segs[segs.length - 1]) {
+            const ratio = s.len === 0 ? 0 : Math.max(0, Math.min(1, dist / s.len));
+            const nx = s.len === 0 ? 0 : -(s.y2 - s.y1) / s.len;
+            const ny = s.len === 0 ? 0 : (s.x2 - s.x1) / s.len;
+            const x = s.x1 + (s.x2 - s.x1) * ratio + nx * p.offset * 0.55;
+            const y = s.y1 + (s.y2 - s.y1) * ratio + ny * p.offset * 0.55;
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fill();
+            break;
+          }
+          dist -= s.len;
+        }
+      });
+      ctx.restore();
+    }
 
-  // Reloj ligero del simulador
-  const simClockBadge = document.getElementById("simClockBadge");
-  let elapsedSec = 0;
-  setInterval(() => {
-    elapsedSec += 1;
-    simClockBadge.textContent = "SIMULADOR ACTIVO • " + elapsedSec + ".0 s";
-  }, 1000);
+    function render(timeSec) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // Inicialización limpia de todas las pestañas
-  renderTab1();
-  renderTab2();
-  renderTab3();
-  renderTab4();
-  renderTab5();
-})();
-</script>
+      // Fondo técnico cuadriculado
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.06)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < canvas.width; x += 26) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+      }
+      for (let y = 0; y < canvas.height; y += 26) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+      }
+
+      // Carcasa principal del calefón
+      const boxX = 240, boxY = 95, boxW = 340, boxH = 310;
+      ctx.fillStyle = "#101827";
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(boxX, boxY, boxW, boxH, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      // Etiqueta superior del modo
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "bold 12px Segoe UI, sans-serif";
+      ctx.fillText(
+        sim.mode === "natural" ? "CALEFÓN TIRO NATURAL IONIZADO" : "CALEFÓN TIRO FORZADO (EXTRACTOR + PRESOSTATO)",
+        boxX + 16,
+        boxY + 24
+      );
+
+      // Ducto de evacuación superior
+      const ductObstructed = sim.fault === "duct";
+      ctx.fillStyle = "#1e293b";
+      ctx.strokeStyle = ductObstructed ? "#ef4444" : "#475569";
+      ctx.lineWidth = 2;
+      ctx.fillRect(355, 22, 110, 74);
+      ctx.strokeRect(355, 22, 110, 74);
+
+      if (ductObstructed) {
+        // Tapón / obstrucción visual en ducto
+        ctx.fillStyle = "rgba(239, 68, 68, 0.45)";
+        ctx.fillRect(359, 44, 102, 22);
+        ctx.fillStyle = "#fca5a5";
+        ctx.font = "bold 11px Segoe UI, sans-serif";
+        ctx.fillText("OBSTRUCCIÓN", 374, 59);
+      }
+
+      // Extractor si es Tiro Forzado
+      if (sim.mode === "forzado") {
+        const cx = 410, cy = 62;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(timeSec * 14 * sim.fanSpeed);
+        ctx.strokeStyle = sim.fault === "press" ? "#ef4444" : "#38bdf8";
+        ctx.lineWidth = 3;
+        for (let b = 0; b < 4; b++) {
+          ctx.rotate(Math.PI / 2);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(0, -18);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Indicador presostato
+        const pOk = sim.fault !== "press" && sim.fanSpeed > 0.6;
+        ctx.fillStyle = pOk ? "#22c55e" : "#ef4444";
+        ctx.beginPath();
+        ctx.arc(515, 62, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "11px Segoe UI, sans-serif";
+        ctx.fillText("Presostato", 488, 82);
+      }
+
+      // Serpentín / Intercambiador de calor (zona media-alta)
+      ctx.strokeStyle = sim.waterTemp > 40 ? "#f97316" : "#06b6d4";
+      ctx.lineWidth = 7;
+      for (let i = 0; i < 4; i++) {
+        const yCoil = 145 + i * 16;
+        ctx.beginPath();
+        ctx.moveTo(310, yCoil);
+        ctx.lineTo(510, yCoil);
+        ctx.stroke();
+      }
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "bold 11px Segoe UI, sans-serif";
+      ctx.fillText("INTERCAMBIADOR / SERPENTÍN", 332, 132);
+
+      // Quemador y Llama
+      const burnerY = 258;
+      ctx.fillStyle = "#475569";
+      ctx.fillRect(325, burnerY, 170, 14);
+
+      if (sim.flamePower > 0.02) {
+        const flicker = Math.sin(timeSec * 28) * 4;
+        const hFlame = (18 + sim.flamePower * 28) + flicker;
+        for (let f = 0; f < 5; f++) {
+          const fx = 345 + f * 32;
+          const grad = ctx.createLinearGradient(fx, burnerY, fx, burnerY - hFlame);
+          grad.addColorStop(0, "#38bdf8");
+          grad.addColorStop(0.35, "#f59e0b");
+          grad.addColorStop(1, "rgba(239, 68, 68, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(fx - 10, burnerY);
+          ctx.quadraticCurveTo(fx, burnerY - hFlame * 1.2, fx + 10, burnerY);
+          ctx.fill();
+        }
+      }
+
+      // Electrodo de ionización (lado derecho del quemador)
+      const ionBad = sim.fault === "ion";
+      ctx.strokeStyle = ionBad ? "#ef4444" : (sim.ionUa > 1.2 ? "#38bdf8" : "#94a3b8");
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(525, burnerY + 14);
+      ctx.lineTo(525, burnerY - 22);
+      ctx.lineTo(498, burnerY - 22);
+      ctx.stroke();
+      ctx.fillStyle = ionBad ? "#fca5a5" : "#7dd3fc";
+      ctx.font = "10.5px Segoe UI, sans-serif";
+      ctx.fillText(ionBad ? "Ionización (FALLA)" : `Ion: ${sim.ionUa.toFixed(1)}µA`, 484, burnerY - 30);
+
+      // Chispa de encendido (lado izquierdo del quemador)
+      const sparkBad = sim.fault === "spark";
+      ctx.strokeStyle = sparkBad ? "#ef4444" : "#facc15";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(295, burnerY + 14);
+      ctx.lineTo(295, burnerY - 20);
+      ctx.lineTo(322, burnerY - 20);
+      ctx.stroke();
+
+      if (sim.sparkPulse > 0.4) {
+        ctx.strokeStyle = "#fef08a";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(322, burnerY - 20);
+        ctx.lineTo(328, burnerY - 12);
+        ctx.lineTo(323, burnerY - 5);
+        ctx.lineTo(330, burnerY);
+        ctx.stroke();
+      }
+
+      // Tubería Agua Fría (izquierda)
+      const coldPipe = [[60, 360], [310, 360], [310, 200]];
+      drawPipe(coldPipe, "#164e63", 10);
+      if (sim.flow > 0) drawParticlesAlong(coldPipe, "#06b6d4", 3.5);
+      ctx.fillStyle = "#67e8f9";
+      ctx.font = "bold 12px Segoe UI, sans-serif";
+      ctx.fillText(`AGUA FRÍA (${sim.flow}%)`, 45, 345);
+
+      // Tubería Agua Caliente (derecha)
+      const hotPipe = [[510, 145], [510, 360], [760, 360]];
+      const hotColor = sim.waterTemp > 55 ? "#dc2626" : "#ea580c";
+      drawPipe(hotPipe, "#451a03", 10);
+      if (sim.flow > 0) drawParticlesAlong(hotPipe, hotColor, 3.5);
+      ctx.fillStyle = "#fdba74";
+      ctx.fillText(`SALIDA ${Math.round(sim.waterTemp)}°C`, 672, 345);
+
+      // Tubería Gas (inferior izquierda hacia quemador)
+      const gasPipe = [[60, 445], [380, 445], [380, 272]];
+      drawPipe(gasPipe, "#422006", 8);
+      if (sim.flamePower > 0.02 && sim.gasMbar >= 10) {
+        drawParticlesAlong(gasPipe, "#f59e0b", 3);
+      }
+      ctx.fillStyle = "#fcd34d";
+      ctx.fillText(`GAS (${sim.gasMbar} mbar)`, 45, 432);
+
+      // Humos subiendo por el ducto
+      if (sim.flamePower > 0.05 && !ductObstructed) {
+        const smokePipe = [[410, 225], [410, 25]];
+        drawParticlesAlong(smokePipe, "rgba(203, 213, 225, 0.65)", 3);
+      }
+
+      // Placa electrónica / Control (esquina inferior derecha)
+      ctx.fillStyle = "#172554";
+      ctx.strokeStyle = sim.phase === "LOCKOUT" ? "#ef4444" : "#3b82f6";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(625, 130, 165, 120, 10);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#93c5fd";
+      ctx.font = "bold 11px Segoe UI, sans-serif";
+      ctx.fillText("MÓDULO DE CONTROL", 640, 152);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "11px Segoe UI, sans-serif";
+      ctx.fillText(`Modo: ${sim.mode === "natural" ? "T. Natural" : "T. Forzado"}`, 640, 175);
+      ctx.fillText(`Ioniz.: ${sim.ionUa.toFixed(1)} µA`, 640, 195);
+      ctx.fillText(`Fase: ${sim.phase}`, 640, 215);
+      ctx.fillStyle = sim.phase === "LOCKOUT" ? "#fca5a5" : "#86efac";
+      ctx.fillText(sim.phase === "LOCKOUT" ? "ESTADO: BLOQUEADO" : "ESTADO: VIGILANCIA", 640, 236);
+    }
+
+    let lastTime = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      stepSimulation(dt);
+      render(now / 1000);
+      requestAnimationFrame(loop);
+    }
+
+    updateDiagBox();
+    requestAnimationFrame(loop);
+  </script>
 </body>
 </html>
