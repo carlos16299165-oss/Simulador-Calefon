@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Suite de Simuladores Técnicos — IC2 Capacitaciones</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --panel-light: #334155;
+    --accent: #38bdf8;
+    --accent-warm: #f59e0b;
+    --danger: #ef4444;
+    --success: #22c55e;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    display: flex; flex-direction: column; min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(90deg, #020617, #1e293b);
+    padding: 12px 16px; border-bottom: 2px solid var(--accent);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .brand h1 { margin: 0; font-size: 1.15rem; color: var(--accent); letter-spacing: 0.5px; }
+  .brand p { margin: 2px 0 0; font-size: 0.78rem; color: var(--muted); }
+  nav {
+    display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; background: #020617;
+    border-bottom: 1px solid #334155; overflow-x: auto;
+  }
+  nav button {
+    background: var(--panel); color: var(--text); border: 1px solid #475569;
+    padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.82rem; font-weight: 600;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  nav button.active {
+    background: var(--accent); color: #020617; border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+  }
+  main { flex: 1; padding: 14px; max-width: 1100px; width: 100%; margin: 0 auto; }
+  .sim-section { display: none; animation: fadeIn 0.25s ease; }
+  .sim-section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 780px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid #334155; border-radius: 12px; padding: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .card h2 { margin: 0 0 10px; font-size: 1.05rem; color: var(--accent); border-bottom: 1px solid #334155; padding-bottom: 6px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .btn {
+    padding: 9px 14px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer;
+    font-size: 0.85rem; transition: transform 0.1s, opacity 0.2s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-blue { background: #0284c7; color: white; }
+  .btn-amber { background: #d97706; color: white; }
+  .btn-green { background: #16a34a; color: white; }
+  .btn-red { background: #dc2626; color: white; }
+  .btn-slate { background: #475569; color: white; }
+  .status-box {
+    background: #020617; border-left: 4px solid var(--accent); padding: 10px 12px;
+    border-radius: 6px; font-size: 0.88rem; margin-top: 10px; line-height: 1.4;
+  }
+  svg { width: 100%; height: auto; background: #0b1120; border-radius: 10px; border: 1px solid #334155; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 99px; font-size: 0.75rem; font-weight: 700; }
+  .badge-on { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; }
+  .meter-display {
+    background: #84a98c; color: #0b132b; font-family: 'Courier New', monospace;
+    font-size: 2rem; font-weight: 900; text-align: right; padding: 12px 16px;
+    border-radius: 8px; border: 4px solid #334155; letter-spacing: 2px; margin-bottom: 10px;
+  }
+  .probe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; }
+  .probe-btn {
+    background: #0f172a; border: 1px solid #475569; color: var(--text); padding: 10px;
+    border-radius: 8px; text-align: left; cursor: pointer; font-size: 0.82rem;
+  }
+  .probe-btn:hover, .probe-btn.selected { border-color: var(--accent-warm); background: #1e293b; }
+  .slider-row { margin: 10px 0; }
+  .slider-row label { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  footer {
+    text-align: center; padding: 12px; font-size: 0.78rem; color: var(--muted);
+    border-top: 1px solid #1e293b; background: #020617;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>IC2 CAPACITACIONES — LABORATORIO VIRTUAL INTERACTIVO</h1>
+    <p>Relator: Carlos P. Silva G. | Instalador Autorizado SEC (Electricidad Clase D & Gas Clase 3)</p>
+  </div>
+  <span class="badge badge-on">Modo Móvil & PC</span>
+</header>
+
+<nav id="tabs">
+  <button class="active" onclick="openTab('sim1', this)">1. Ionizado Básico</button>
+  <button onclick="openTab('sim2', this)">2. Tiro Natural y Forzado + Manómetro</button>
+  <button onclick="openTab('sim3', this)">3. Tiro Inducido y Tipo Junkers</button>
+  <button onclick="openTab('sim4', this)">4. Diagnóstico & Multímetro</button>
+  <button onclick="openTab('sim5', this)">5. Circuitos & Ley de Ohm</button>
+</nav>
+
+<main>
+  <!-- ==================== SIMULADOR 1 ==================== -->
+  <section id="sim1" class="sim-section active">
+    <div class="grid-2">
+      <div class="card">
+        <h2>1. Simulador de Calefón Ionizado (Secuencia Estándar)</h2>
+        <div class="controls">
+          <button class="btn btn-green" onclick="s1TogglePilas()">🔋 Pilas 3V (D): <span id="s1-bat-txt">CONECTADAS</span></button>
+          <button class="btn btn-amber" onclick="s1ToggleGas()">🔥 Llave Gas: <span id="s1-gas-txt">ABIERTA</span></button>
+          <button class="btn btn-blue" onclick="s1ToggleAgua()">💧 Grifo Agua Caliente: <span id="s1-agua-txt">CERRADO</span></button>
+        </div>
+        <svg viewBox="0 0 400 300">
+          <rect x="60" y="20" width="280" height="250" rx="14" fill="#1e293b" stroke="#64748b" stroke-width="3"/>
+          <rect x="110" y="45" width="180" height="65" rx="6" fill="#334155" stroke="#94a3b8"/>
+          <text x="200" y="82" fill="#e2e8f0" font-size="12" text-anchor="middle">Serpentín / Intercambiador</text>
+          <g id="s1-flames" opacity="0">
+            <path d="M135,145 Q142,115 150,145 Q158,115 165,145 Q172,115 180,145 Q188,115 195,145 Q202,115 210,145 Q218,115 225,145 Q232,115 240,145 Q248,115 255,145" fill="#38bdf8" stroke="#f59e0b" stroke-width="2"/>
+          </g>
+          <rect x="120" y="145" width="160" height="16" rx="4" fill="#475569"/>
+          <line x1="145" y1="125" x2="145" y2="165" stroke="#f8fafc" stroke-width="3"/>
+          <circle id="s1-spark" cx="145" cy="122" r="6" fill="#facc15" opacity="0"/>
+          <line x1="255" y1="125" x2="255" y2="165" stroke="#38bdf8" stroke-width="3"/>
+          <text x="255" y="118" fill="#38bdf8" font-size="9" text-anchor="middle">Sonda Ionización</text>
+          <rect x="130" y="185" width="60" height="40" rx="6" fill="#d97706"/>
+          <text x="160" y="209" fill="#fff" font-size="10" text-anchor="middle">Electroválvula</text>
+          <rect x="210" y="185" width="60" height="40" rx="6" fill="#0284c7"/>
+          <text x="240" y="209" fill="#fff" font-size="10" text-anchor="middle">Cuerpo Agua</text>
+          <rect id="s1-msw" x="230" y="172" width="20" height="10" fill="#ef4444"/>
+          <rect x="75" y="185" width="42" height="55" rx="4" fill="#0f172a" stroke="#22c55e"/>
+          <text x="96" y="216" fill="#4ade80" font-size="9" text-anchor="middle">Módulo</text>
+        </svg>
+      </div>
+      <div class="card">
+        <h2>Estado y Diagnóstico de Secuencia</h2>
+        <div id="s1-log" class="status-box">
+          <strong>En reposo:</strong> Abra el grifo de agua caliente para desplazar la membrana y accionar el microswitch.
+        </div>
+        <ul style="font-size:0.85rem; color:#cbd5e1; line-height:1.6; padding-left:18px; margin-top:12px;">
+          <li><strong>Paso 1:</strong> Flujo de agua genera diferencia de presión en el Venturi y empuja el vástago hacia el microswitch.</li>
+          <li><strong>Paso 2:</strong> El microswitch cierra circuito hacia el módulo electrónico (3V DC).</li>
+          <li><strong>Paso 3:</strong> El módulo emite tren de chispas y energiza la bobina de retención/apertura de gas.</li>
+          <li><strong>Paso 4:</strong> La llama rectifica corriente alterna/pulsante hacia tierra (ionización) y corta la chispa.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SIMULADOR 2 ==================== -->
+  <section id="sim2" class="sim-section">
+    <div class="grid-2">
+      <div class="card">
+        <h2>2. Tiro Natural vs Tiro Forzado + Manómetro Columna de Agua (280 mm)</h2>
+        <div class="controls">
+          <button class="btn btn-slate" id="s2-mode-btn" onclick="s2ToggleMode()">Tipo: TIRO FORZADO (220V)</button>
+          <button class="btn btn-amber" onclick="s2ToggleGas()">🔥 Gas GLP: <span id="s2-gas-txt">ABIERTO</span></button>
+          <button class="btn btn-blue" onclick="s2ToggleWater()">💧 Agua: <span id="s2-water-txt">CERRADA</span></button>
+          <button class="btn btn-red" onclick="s2SimFault()">⚠️ Simular Falla Presostato/Tiro</button>
+        </div>
+        <svg viewBox="0 0 440 320">
+          <rect x="140" y="10" width="100" height="45" fill="#334155" stroke="#94a3b8"/>
+          <circle id="s2-fan" cx="190" cy="32" r="16" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <text id="s2-fan-lbl" x="285" y="36" fill="#38bdf8" font-size="11">Extractor: DETENIDO</text>
+          <rect x="90" y="20" width="40" height="25" rx="4" fill="#1e293b" stroke="#f59e0b"/>
+          <text x="110" y="36" fill="#f59e0b" font-size="9" text-anchor="middle">Presostato</text>
+          <rect x="80" y="55" width="220" height="235" rx="12" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+          <g id="s2-flames" opacity="0">
+            <path d="M115,155 Q125,120 135,155 Q145,120 155,155 Q165,120 175,155 Q185,120 195,155 Q205,120 215,155 Q225,120 235,155 Q245,120 255,155" fill="#38bdf8" stroke="#f59e0b" stroke-width="2"/>
+          </g>
+          <rect x="110" y="155" width="160" height="14" fill="#475569"/>
+          <rect x="180" y="210" width="75" height="45" rx="6" fill="#0284c7"/>
+          <line id="s2-rod" x1="217" y1="210" x2="217" y2="198" stroke="#f8fafc" stroke-width="4"/>
+          <rect id="s2-msw" x="205" y="186" width="24" height="10" fill="#ef4444"/>
+          <text x="217" y="237" fill="#fff" font-size="10" text-anchor="middle">Diafragma</text>
+
+          <rect x="325" y="45" width="100" height="245" rx="8" fill="#020617" stroke="#38bdf8"/>
+          <text x="375" y="65" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="middle">MANÓMETRO U</text>
+          <text x="375" y="78" fill="#94a3b8" font-size="9" text-anchor="middle">(mm c.a. GLP)</text>
+          <path d="M355,95 L355,255 Q375,275 395,255 L395,95" fill="none" stroke="#475569" stroke-width="10"/>
+          <line id="s2-col-l" x1="355" y1="175" x2="355" y2="255" stroke="#22c55e" stroke-width="6"/>
+          <line id="s2-col-r" x1="395" y1="175" x2="395" y2="255" stroke="#22c55e" stroke-width="6"/>
+          <line x1="342" y1="175" x2="408" y2="175" stroke="#facc15" stroke-dasharray="3,3"/>
+          <text id="s2-mm-read" x="375" y="282" fill="#4ade80" font-size="11" font-weight="bold" text-anchor="middle">0 mm c.a.</text>
+        </svg>
+      </div>
+      <div class="card">
+        <h2>Lectura Manométrica y Secuencia de Retardo</h2>
+        <div id="s2-log" class="status-box">
+          <strong>Listo:</strong> Observe la presión estática al abrir el gas (~280-320 mm c.a. en GLP) y la caída dinámica al encender el quemador (~280 mm c.a. nominal).
+        </div>
+        <div style="margin-top:12px; font-size:0.85rem; color:#cbd5e1; line-height:1.55;">
+          <p><strong>Diferencia clave en terreno (DS 66):</strong></p>
+          <ul>
+            <li><strong>Tiro Natural:</strong> Abre agua → Microswitch → Chispa y gas inmediato. Protegido por sensor de revoco (antirretorno) en cortatiro.</li>
+            <li><strong>Tiro Forzado:</strong> Abre agua → Microswitch → <strong>Arranca ventilador (pre-barrido 2-3 seg)</strong> → Cierra presostato diferencial → Chispa y apertura de válvula de gas.</li>
+            <li><strong>Manómetro:</strong> Si cae bajo <code>230 mm c.a.</code> en GLP al encender, hay obstrucción en regulador, flexible o filtro.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SIMULADOR 3 ==================== -->
+  <section id="sim3" class="sim-section">
+    <div class="grid-2">
+      <div class="card">
+        <h2>3. Calefón Tiro Inducido y Arquitectura Tipo Junkers</h2>
+        <div class="controls">
+          <button class="btn btn-blue" onclick="s3ToggleFlow()">💧 Caudal Agua: <span id="s3-flow-txt">0 L/min</span></button>
+          <button class="btn btn-amber" onclick="s3ToggleModulation()">🎚️ Selector Potencia: <span id="s3-mod-txt">MÁXIMO</span></button>
+        </div>
+        <svg viewBox="0 0 420 300">
+          <rect x="60" y="20" width="300" height="255" rx="12" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+          <rect x="85" y="35" width="250" height="125" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-dasharray="4,3"/>
+          <text x="210" y="52" fill="#38bdf8" font-size="10" text-anchor="middle">Cámara de Combustión Confinada (Tiro Inducido)</text>
+          <rect x="175" y="12" width="70" height="24" rx="4" fill="#334155" stroke="#38bdf8"/>
+          <text x="210" y="28" fill="#f8fafc" font-size="10" text-anchor="middle">Turbina Inductora</text>
+          <g id="s3-flames" opacity="0">
+            <path id="s3-flame-path" d="M120,145 Q135,105 150,145 Q165,105 180,145 Q195,105 210,145 Q225,105 240,145 Q255,105 270,145 Q285,105 300,145" fill="#38bdf8" stroke="#f59e0b" stroke-width="2"/>
+          </g>
+          <rect x="115" y="145" width="190" height="12" fill="#475569"/>
+          <rect x="100" y="180" width="100" height="65" rx="6" fill="#b45309"/>
+          <text x="150" y="208" fill="#fff" font-size="10" text-anchor="middle">Bloque Gas</text>
+          <text x="150" y="222" fill="#fde68a" font-size="9" text-anchor="middle">(Servoválvula + Mod.)</text>
+          <rect x="220" y="180" width="100" height="65" rx="6" fill="#0369a1"/>
+          <text x="270" y="208" fill="#fff" font-size="10" text-anchor="middle">Cuerpo Agua</text>
+          <text x="270" y="222" fill="#bae6fd" font-size="9" text-anchor="middle">(Venturi + Limitador)</text>
+        </svg>
+      </div>
+      <div class="card">
+        <h2>Cinemática Interna Tipo Junkers / Bosch</h2>
+        <div id="s3-log" class="status-box">
+          <strong>En espera:</strong> Active el caudal de agua para observar la apertura escalonada de la válvula principal y modulación de llama.
+        </div>
+        <ul style="font-size:0.85rem; color:#cbd5e1; line-height:1.6; padding-left:18px; margin-top:12px;">
+          <li><strong>Encendido progresivo (Slow Ignition):</strong> Evita explosiones retardadas abriendo primero un caudal reducido de gas antes de la potencia total.</li>
+          <li><strong>Tiro Inducido:</strong> El ventilador succiona los productos de combustión desde arriba creando depresión interna, asegurando evacuación positiva hacia el exterior.</li>
+          <li><strong>Cuerpo de agua Junkers:</strong> Incorpora selector de caudal (estabilizador) que varía la sección de paso para mantener el salto térmico (ΔT ≈ 25 °C).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SIMULADOR 4 ==================== -->
+  <section id="sim4" class="sim-section">
+    <div class="grid-2">
+      <div class="card">
+        <h2>4. Laboratorio de Diagnóstico y Multímetro Digital</h2>
+        <div class="meter-display" id="s4-screen">0.00 Ω</div>
+        <div class="controls">
+          <button class="btn btn-slate" onclick="s4SetScale('OHM')">Escala: Ω (Resistencia)</button>
+          <button class="btn btn-slate" onclick="s4SetScale('CONT')">Escala: 🔊 Continuidad</button>
+          <button class="btn btn-slate" onclick="s4SetScale('VDC')">Escala: V DC (Pilas/Módulo)</button>
+          <button class="btn btn-slate" onclick="s4SetScale('VAC')">Escala: V AC (Red 220V)</button>
+        </div>
+        <p style="font-size:0.82rem; color:var(--muted); margin:6px 0;">Seleccione el componente del calefón a medir con las puntas de prueba:</p>
+        <div class="probe-grid">
+          <button class="probe-btn" onclick="s4Measure('ev_ret', this)"><strong>Electroválvula (Retención)</strong><br><small>Bobina baja impedancia</small></button>
+          <button class="probe-btn" onclick="s4Measure('ev_ap', this)"><strong>Electroválvula (Apertura)</strong><br><small>Bobina alta impedancia</small></button>
+          <button class="probe-btn" onclick="s4Measure('term_lim', this)"><strong>Sensor Limítrofe (85°C)</strong><br><small>Bimetálico NC</small></button>
+          <button class="probe-btn" onclick="s4Measure('term_tiro', this)"><strong>Sensor Revoco / Tiro</strong><br><small>Bimetálico NC en cortatiro</small></button>
+          <button class="probe-btn" onclick="s4Measure('presostato', this)"><strong>Presostato (En reposo)</strong><br><small>Contacto NA sin succión</small></button>
+          <button class="probe-btn" onclick="s4Measure('vent_bob', this)"><strong>Bobinado Ventilador</strong><br><small>Estator 220V AC</small></button>
+          <button class="probe-btn" onclick="s4Measure('vent_aisl', this)"><strong>Aislación Ventilador-Chasis</strong><br><small>Prueba derivación a tierra</small></button>
+          <button class="probe-btn" onclick="s4Measure('pilas', this)"><strong>Caja de Pilas (2x D)</strong><br><small>Alimentación CC</small></button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Interpretación Técnica del Instrumento</h2>
+        <div id="s4-log" class="status-box">
+          Seleccione una escala y toque un componente para realizar la medición.
+        </div>
+        <div style="margin-top:12px; font-size:0.84rem; color:#cbd5e1; line-height:1.55;">
+          <strong>Valores de referencia en taller (IC2 Capacitaciones):</strong>
+          <ul>
+            <li><strong>Bobina Retención Electroválvula:</strong> <code>5 Ω a 10 Ω</code> (conector común a retención).</li>
+            <li><strong>Bobina Apertura Electroválvula:</strong> <code>500 Ω a 800 Ω</code> (según fabricante).</li>
+            <li><strong>Sensores de Temperatura / Tiro (NC):</strong> <code>0.0 Ω - 0.5 Ω</code> con pitido de continuidad en frío. Si marca <code>OL</code>, está abierto y bloquea encendido.</li>
+            <li><strong>Aislación a carcasa:</strong> Debe marcar <code>OL</code> (circuito abierto). Si marca resistencia baja, hay falla de aislación a tierra.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SIMULADOR 5 ==================== -->
+  <section id="sim5" class="sim-section">
+    <div class="grid-2">
+      <div class="card">
+        <h2>5. Laboratorio de Circuitos Eléctricos, Ley de Ohm y Conductores</h2>
+        <div class="slider-row">
+          <label><span>Tensión de Alimentación (V):</span> <strong id="s5-v-val">220 V</strong></label>
+          <input type="range" id="s5-v" min="12" max="240" value="220" oninput="s5Calc()">
+        </div>
+        <div class="slider-row">
+          <label><span>Potencia de Carga (P):</span> <strong id="s5-p-val">2200 W</strong></label>
+          <input type="range" id="s5-p" min="100" max="4500" step="100" value="2200" oninput="s5Calc()">
+        </div>
+        <div class="slider-row">
+          <label><span>Largo del Conductor (L ida):</span> <strong id="s5-l-val">25 m</strong></label>
+          <input type="range" id="s5-l" min="5" max="100" value="25" oninput="s5Calc()">
+        </div>
+        <div class="slider-row">
+          <label><span>Sección Conductor Cobre (ρ = 0.018 Ω·mm²/m):</span> <strong id="s5-s-val">2.5 mm²</strong></label>
+          <select id="s5-s" onchange="s5Calc()" style="width:100%; padding:8px; border-radius:6px; background:#0f172a; color:white; border:1px solid #475569;">
+            <option value="1.5">1.5 mm² (Alumbrado)</option>
+            <option value="2.5" selected>2.5 mm² (Enchufes)</option>
+            <option value="4.0">4.0 mm² (Fuerza / Cocina)</option>
+            <option value="6.0">6.0 mm² (Alimentador)</option>
+          </select>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Resultados Eléctricos y Verificación de Caída de Tensión</h2>
+        <div id="s5-results" class="status-box" style="font-size:0.92rem; line-height:1.7;"></div>
+        <div style="margin-top:12px; font-size:0.83rem; color:#cbd5e1; line-height:1.5;">
+          <strong>Fórmulas aplicadas:</strong><br>
+          • Corriente nominal: I = P / V<br>
+          • Resistencia de carga: R_carga = V / I<br>
+          • Resistencia ida y vuelta del conductor: R_cond = (2 · ρ · L) / S<br>
+          • Caída de tensión: ΔV = I · R_cond (Límite referencial Pliego RIC: máx. 3% en alimentadores / 5% total).
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  IC2 Capacitaciones — www.ic2capacitaciones.cl | Material Didáctico Interactivo para Estudiantes SEC
+</footer>
+
+<script>
+  function openTab(id, btn) {
+    document.querySelectorAll('.sim-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // --- SIMULADOR 1 ---
+  let s1 = { bat: true, gas: true, agua: false };
+  function s1TogglePilas() { s1.bat = !s1.bat; document.getElementById('s1-bat-txt').innerText = s1.bat ? 'CONECTADAS' : 'SIN PILAS'; s1Update(); }
+  function s1ToggleGas() { s1.gas = !s1.gas; document.getElementById('s1-gas-txt').innerText = s1.gas ? 'ABIERTA' : 'CERRADA'; s1Update(); }
+  function s1ToggleAgua() { s1.agua = !s1.agua; document.getElementById('s1-agua-txt').innerText = s1.agua ? 'ABIERTO' : 'CERRADO'; s1Update(); }
+  function s1Update() {
+    const msw = document.getElementById('s1-msw');
+    const flames = document.getElementById('s1-flames');
+    const spark = document.getElementById('s1-spark');
+    const log = document.getElementById('s1-log');
+    msw.setAttribute('fill', s1.agua ? '#22c55e' : '#ef4444');
+    if (!s1.agua) {
+      flames.setAttribute('opacity', '0'); spark.setAttribute('opacity', '0');
+      log.innerHTML = '<strong>En reposo:</strong> Grifo cerrado. Membrana en posición de descanso y microswitch abierto.';
+    } else if (!s1.bat) {
+      flames.setAttribute('opacity', '0'); spark.setAttribute('opacity', '0');
+      log.innerHTML = '<strong style="color:#f87171;">Falla de alimentación:</strong> Microswitch cerrado por flujo de agua, pero sin voltaje de pilas (3V) el módulo no genera chispa ni abre gas.';
+    } else if (!s1.gas) {
+      flames.setAttribute('opacity', '0'); spark.setAttribute('opacity', '1');
+      log.innerHTML = '<strong style="color:#facc15;">Tren de chispas activo sin llama:</strong> Electroválvula acciona, pero al estar cerrada la llave de gas, la sonda de ionización no detecta llama y el módulo bloqueará por seguridad tras ~6-8 segundos.';
+    } else {
+      flames.setAttribute('opacity', '1'); spark.setAttribute('opacity', '0');
+      log.innerHTML = '<strong style="color:#4ade80;">Encendido exitoso:</strong> Membrana accionó microswitch → Chispa encendió quemador → Sonda de ionización confirma llama y mantiene energizada la bobina de retención.';
+    }
+  }
+
+  // --- SIMULADOR 2 ---
+  let s2 = { forced: true, gas: true, water: false, fault: false, timer: null };
+  function s2ToggleMode() {
+    s2.forced = !s2.forced;
+    document.getElementById('s2-mode-btn').innerText = s2.forced ? 'Tipo: TIRO FORZADO (220V)' : 'Tipo: TIRO NATURAL (Pilas)';
+    document.getElementById('s2-fan-lbl').textContent = s2.forced ? 'Extractor: DETENIDO' : 'Cortatiro Natural';
+    s2Update();
+  }
+  function s2ToggleGas() { s2.gas = !s2.gas; document.getElementById('s2-gas-txt').innerText = s2.gas ? 'ABIERTO' : 'CERRADO'; s2Update(); }
+  function s2ToggleWater() { s2.water = !s2.water; document.getElementById('s2-water-txt').innerText = s2.water ? 'ABIERTA' : 'CERRADA'; s2Update(); }
+  function s2SimFault() { s2.fault = !s2.fault; s2Update(); }
+  function s2Update() {
+    clearTimeout(s2.timer);
+    const flames = document.getElementById('s2-flames');
+    const rod = document.getElementById('s2-rod');
+    const msw = document.getElementById('s2-msw');
+    const colL = document.getElementById('s2-col-l');
+    const colR = document.getElementById('s2-col-r');
+    const mmRead = document.getElementById('s2-mm-read');
+    const fanLbl = document.getElementById('s2-fan-lbl');
+    const log = document.getElementById('s2-log');
+
+    rod.setAttribute('y2', s2.water ? '194' : '202');
+    msw.setAttribute('fill', s2.water ? '#22c55e' : '#ef4444');
+
+    if (!s2.water) {
+      flames.setAttribute('opacity', '0');
+      if (s2.forced) fanLbl.textContent = 'Extractor: DETENIDO';
+      if (s2.gas) {
+        colL.setAttribute('y1', '215'); colR.setAttribute('y1', '135');
+        mmRead.textContent = '310 mm (Estática)';
+        log.innerHTML = '<strong>Presión Estática GLP:</strong> 310 mm c.a. registrada en manómetro en U. Abra el agua para ver la caída dinámica.';
+      } else {
+        colL.setAttribute('y1', '175'); colR.setAttribute('y1', '175');
+        mmRead.textContent = '0 mm c.a.';
+        log.innerHTML = '<strong>Sin presión de gas:</strong> Llave de paso cerrada. Columna nivelada en 0 mm c.a.';
+      }
+      return;
+    }
+
+    if (s2.fault) {
+      flames.setAttribute('opacity', '0');
+      if (s2.forced) fanLbl.textContent = 'Extractor: GIRANDO (Sin señal)';
+      log.innerHTML = '<strong style="color:#f87171;">FALLA DE EVACUACIÓN:</strong> ' + (s2.forced ? 'El extractor gira pero el presostato diferencial NO cierra (manguera suelta/obstruida). El módulo corta el encendido.' : 'Sensor de revoco abierto por obstrucción en ducto de evacuación.');
+      return;
+    }
+
+    if (s2.forced) {
+      fanLbl.textContent = 'Extractor: PRE-BARRIDO...';
+      flames.setAttribute('opacity', '0');
+      log.innerHTML = '<strong style="color:#38bdf8;">Secuencia Tiro Forzado (1/2):</strong> Microswitch activado → Ventilador inicia barrido de cámara antes de habilitar presostato...';
+      s2.timer = setTimeout(() => {
+        fanLbl.textContent = 'Extractor: ON + Presostato OK';
+        s2Ignite();
+      }, 1500);
+    } else {
+      s2Ignite();
+    }
+  }
+  function s2Ignite() {
+    const flames = document.getElementById('s2-flames');
+    const colL = document.getElementById('s2-col-l');
+    const colR = document.getElementById('s2-col-r');
+    const mmRead = document.getElementById('s2-mm-read');
+    const log = document.getElementById('s2-log');
+    if (s2.gas) {
+      flames.setAttribute('opacity', '1');
+      colL.setAttribute('y1', '210'); colR.setAttribute('y1', '140');
+      mmRead.textContent = '280 mm (Dinámica)';
+      log.innerHTML = '<strong style="color:#4ade80;">Quemador Encendido:</strong> Presión dinámica estabilizada en <strong>280 mm c.a.</strong> (valor nominal GLP según DS 66).';
+    } else {
+      flames.setAttribute('opacity', '0');
+      colL.setAttribute('y1', '175'); colR.setAttribute('y1', '175');
+      mmRead.textContent = '0 mm c.a.';
+      log.innerHTML = '<strong style="color:#facc15;">Sin gas:</strong> Secuencia eléctrica completada pero sin suministro de combustible.';
+    }
+  }
+
+  // --- SIMULADOR 3 ---
+  let s3 = { flow: false, max: true };
+  function s3ToggleFlow() {
+    s3.flow = !s3.flow;
+    document.getElementById('s3-flow-txt').innerText = s3.flow ? '10 L/min' : '0 L/min';
+    s3Update();
+  }
+  function s3ToggleModulation() {
+    s3.max = !s3.max;
+    document.getElementById('s3-mod-txt').innerText = s3.max ? 'MÁXIMO' : 'MÍNIMO';
+    s3Update();
+  }
+  function s3Update() {
+    const flames = document.getElementById('s3-flames');
+    const path = document.getElementById('s3-flame-path');
+    const log = document.getElementById('s3-log');
+    if (!s3.flow) {
+      flames.setAttribute('opacity', '0');
+      log.innerHTML = '<strong>Reposo:</strong> Turbina inductora detenida y servoválvula de gas cerrada.';
+      return;
+    }
+    flames.setAttribute('opacity', '1');
+    if (s3.max) {
+      path.setAttribute('d', 'M120,145 Q135,98 150,145 Q165,98 180,145 Q195,98 210,145 Q225,98 240,145 Q255,98 270,145 Q285,98 300,145');
+      log.innerHTML = '<strong style="color:#4ade80;">Potencia Máxima (Tiro Inducido):</strong> Turbina extrae gases en depresión; paso de gas abierto al 100% para máximo salto térmico.';
+    } else {
+      path.setAttribute('d', 'M120,145 Q135,128 150,145 Q165,128 180,145 Q195,128 210,145 Q225,128 240,145 Q255,128 270,145 Q285,128 300,145');
+      log.innerHTML = '<strong style="color:#38bdf8;">Potencia Mínima Modulada:</strong> Válvula modulante restringe presión al quemador para evitar sobrecalentamiento en verano.';
+    }
+  }
+
+  // --- SIMULADOR 4 ---
+  let s4Scale = 'OHM';
+  let s4Comp = null;
+  function s4SetScale(sc) { s4Scale = sc; if (s4Comp) s4Render(); else document.getElementById('s4-screen').innerText = sc === 'OHM' ? 'OL Ω' : sc === 'CONT' ? 'OL 🔊' : '0.00 V'; }
+  function s4Measure(comp, btn) {
+    document.querySelectorAll('.probe-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    s4Comp = comp;
+    s4Render();
+  }
+  function s4Render() {
+    const scr = document.getElementById('s4-screen');
+    const log = document.getElementById('s4-log');
+    const data = {
+      ev_ret: { OHM: '7.4 Ω', CONT: '007 Ω 🔊', VDC: '0.00 V', VAC: '0.00 V', msg: '<strong>Bobina de Retención OK:</strong> Rango normal entre 5 Ω y 10 Ω. Si marca OL, la bobina está cortada y la llama se apaga al soltar el encendido.' },
+      ev_ap: { OHM: '640 Ω', CONT: '640 Ω', VDC: '0.00 V', VAC: '0.00 V', msg: '<strong>Bobina de Apertura OK:</strong> Rango normal entre 500 Ω y 800 Ω. Recibe pulso inicial de apertura desde el módulo.' },
+      term_lim: { OHM: '0.2 Ω', CONT: '000 Ω 🔊', VDC: '0.00 V', VAC: '0.00 V', msg: '<strong>Sensor Limítrofe (85°C) OK:</strong> Contacto Normalmente Cerrado (NC) en frío. Continúa conduciendo señal.' },
+      term_tiro: { OHM: '0.3 Ω', CONT: '000 Ω 🔊', VDC: '0.00 V', VAC: '0.00 V', msg: '<strong>Sensor de Revoco / Tiro OK:</strong> Cerrado en temperatura ambiente. Abre si hay retorno de gases de combustión.' },
+      presostato: { OHM: 'OL Ω', CONT: 'OL 🔊', VDC: '0.00 V', VAC: '0.00 V', msg: '<strong>Presostato en Reposo OK:</strong> Debe marcar circuito abierto (OL) con el ventilador detenido. Si marca 0 Ω detenido, está pegado y el módulo bloqueará el arranque por seguridad.' },
+      vent_bob: { OHM: '48.5 Ω', CONT: '048 Ω 🔊', VDC: '0.00 V', VAC: '0.00 V', msg: '<strong>Bobinado de Extractor OK:</strong> Resistencia de estator íntegra (sin corte interno).' },
+      vent_aisl: { OHM: 'OL Ω', CONT: 'OL 🔊', VDC: '0.00 V', VAC: '0.00 V', msg: '<strong>Aislación a Chasis OK:</strong> Sin derivación a tierra entre bobinado y carcasa metálica del ventilador.' },
+      pilas: { OHM: 'NO MEDIR Ω', CONT: 'NO MEDIR', VDC: '3.12 V DC', VAC: '0.00 V', msg: '<strong>Tensión de Pilas OK:</strong> 3.12 V DC (dos pilas alcalinas D de 1.5V en serie). Bajo 2.4 V DC fallan las electroválvulas.' }
+    };
+    const item = data[s4Comp];
+    scr.innerText = item[s4Scale];
+    log.innerHTML = item.msg;
+  }
+
+  // --- SIMULADOR 5 ---
+  function s5Calc() {
+    const V = parseFloat(document.getElementById('s5-v').value);
+    const P = parseFloat(document.getElementById('s5-p').value);
+    const L = parseFloat(document.getElementById('s5-l').value);
+    const S = parseFloat(document.getElementById('s5-s').value);
+    document.getElementById('s5-v-val').innerText = V + ' V';
+    document.getElementById('s5-p-val').innerText = P + ' W';
+    document.getElementById('s5-l-val').innerText = L + ' m';
+    document.getElementById('s5-s-val').innerText = S + ' mm²';
+
+    const I = P / V;
+    const Rcarga = V / I;
+    const Rcond = (2 * 0.018 * L) / S;
+    const dV = I * Rcond;
+    const pct = (dV / V) * 100;
+    const ok = pct <= 3.0;
+
+    document.getElementById('s5-results').innerHTML = `
+      • <strong>Corriente del circuito (I):</strong> ${I.toFixed(2)} A<br>
+      • <strong>Resistencia de la carga (R):</strong> ${Rcarga.toFixed(2)} Ω<br>
+      • <strong>Resistencia del conductor ida/vuelta (R_cond):</strong> ${Rcond.toFixed(3)} Ω<br>
+      • <strong>Caída de tensión (ΔV):</strong> ${dV.toFixed(2)} V (<strong>${pct.toFixed(2)}%</strong>) — 
+      <span style="color:${ok ? '#4ade80' : '#f87171'}; font-weight:bold;">${ok ? 'DENTRO DE RANGO (≤ 3%)' : 'EXCEDE 3% — AUMENTAR SECCIÓN'}</span>
+    `;
+  }
+  s5Calc();
+</script>
+</body>
+</html>
