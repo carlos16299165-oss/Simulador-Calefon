@@ -1,1128 +1,176 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulador Técnico de Calefones — IC2 Capacitaciones</title>
-  <style>
-    :root {
-      --bg: #ffffff;
-      --surface: #ffffff;
-      --surface-alt: #f4f6f8;
-      --ink: #111827;
-      --muted: #4b5563;
-      --border: #1f2937;
-      --border-soft: #cbd5e1;
-      --accent: #0f4c81;
-      --ok: #14532d;
-      --warn: #7c2d12;
-      --err: #7f1d1d;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.45;
-    }
-
-    header {
-      border-bottom: 2px solid var(--border);
-      padding: 16px 20px;
-      background: #ffffff;
-    }
-
-    header h1 {
-      margin: 0 0 4px 0;
-      font-size: 1.35rem;
-      font-weight: 800;
-    }
-
-    header p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    nav.tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 12px 20px;
-      border-bottom: 1px solid var(--border-soft);
-      background: var(--surface-alt);
-    }
-
-    .tab-btn {
-      padding: 8px 14px;
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    main {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 18px 20px 40px 20px;
-    }
-
-    .module { display: none; }
-    .module.active { display: block; }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-
-    @media (max-width: 960px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .card h2, .card h3 {
-      margin: 0 0 10px 0;
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
-
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    select, button, input, textarea {
-      font-family: inherit;
-      font-size: 0.9rem;
-      color: var(--ink);
-      background: #ffffff;
-      border: 1.5px solid var(--border);
-      padding: 7px 10px;
-    }
-
-    button {
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    button.primary {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    button.active-toggle {
-      background: #111827;
-      color: #ffffff;
-    }
-
-    label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-right: 12px;
-      margin-bottom: 6px;
-      cursor: pointer;
-    }
-
-    .status-box {
-      border: 1.5px solid var(--border);
-      padding: 10px 12px;
-      background: var(--surface-alt);
-      font-size: 0.9rem;
-    }
-
-    .status-box.ok { border-color: var(--ok); }
-    .status-box.warn { border-color: var(--warn); }
-    .status-box.err { border-color: var(--err); }
-
-    .step-list {
-      margin: 8px 0 0 0;
-      padding-left: 18px;
-      font-size: 0.88rem;
-    }
-
-    .step-list li { margin-bottom: 4px; }
-
-    .meter-readout {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 1.4rem;
-      font-weight: 800;
-      padding: 10px 12px;
-      border: 2px solid var(--border);
-      background: #ffffff;
-      margin: 8px 0;
-    }
-
-    .video-list {
-      display: grid;
-      gap: 8px;
-      max-height: 460px;
-      overflow-y: auto;
-    }
-
-    .video-item {
-      border: 1.5px solid var(--border-soft);
-      padding: 10px;
-      background: #ffffff;
-      cursor: pointer;
-    }
-
-    .video-item.selected {
-      border: 2px solid var(--accent);
-      background: var(--surface-alt);
-    }
-
-    .video-meta {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .comment-item {
-      border-top: 1px dashed var(--border-soft);
-      padding: 8px 0;
-      font-size: 0.88rem;
-    }
-
-    .badge {
-      display: inline-block;
-      border: 1px solid var(--border);
-      padding: 2px 7px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: var(--surface-alt);
-    }
-
-    svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      background: #ffffff;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>Simulador Técnico de Calefones — IC2 Capacitaciones</h1>
-    <p>Operación hidráulica, encendido/ionización, tiro forzado/inducido, sensor antirretorno, manómetro en U, multímetro, limpieza de serpentín y videoteca técnica.</p>
-  </header>
-
-  <nav class="tabs" role="tablist">
-    <button class="tab-btn active" data-tab="sim">1. Simulador y Manómetro</button>
-    <button class="tab-btn" data-tab="meter">2. Mediciones con Multímetro</button>
-    <button class="tab-btn" data-tab="coil">3. Limpieza de Serpentín</button>
-    <button class="tab-btn" data-tab="videos">4. Videoteca y Comentarios</button>
-  </nav>
-
-  <main>
-    <!-- MÓDULO 1: SIMULADOR Y MANÓMETRO -->
-    <section id="tab-sim" class="module active">
-      <div class="grid-2">
+<!-- ... existing code ... -->
+  <!-- =====================================================================
+       MÓDULO 4: VIDEOTECA TÉCNICA INTEGRADA, CALIFICACIÓN Y COMENTARIOS
+       ===================================================================== -->
+  <main id="module-videos" class="hidden flex-1 max-w-[1440px] w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-lg">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 border-b border-slate-800 pb-4">
         <div>
-          <div class="card">
-            <h2>Esquema Operativo del Calefón</h2>
-            <div class="controls-row">
-              <select id="heaterType">
-                <option value="ionizado">Tiro Natural Ionizado (chispa ~8–10 s + sonda ionización)</option>
-                <option value="forzado">Tiro Forzado (extractor inferior + presóstato + post-barrido)</option>
-                <option value="inducido">Tiro Inducido (extractor superior + presóstato + post-barrido)</option>
-              </select>
-
-              <select id="waterSensorType">
-                <option value="membrana">Cuerpo de agua con membrana + eje/prensa</option>
-                <option value="tonka">Válvula hermética tipo Tonka + 2 mangueritas a Venturi</option>
-              </select>
-
-              <select id="gasType">
-                <option value="GLP">GLP (Ref. 280 mmH₂O)</option>
-                <option value="GN">GN (Ref. 180 mmH₂O)</option>
-              </select>
-            </div>
-
-            <div class="controls-row">
-              <button id="btnWaterToggle" class="primary">Abrir Agua (Apagado)</button>
-              <button id="btnResetSim">Reiniciar Ciclo</button>
-            </div>
-
-            <div>
-              <label><input type="checkbox" id="chkNoFlame"> Simular falla de encendido / sin ionización</label>
-              <label><input type="checkbox" id="chkFanFail"> Simular falla extractor / presóstato</label>
-              <label><input type="checkbox" id="chkNoFlueSeal"> Sin ducto o sin silicona roja alta temp. en collarín</label>
-            </div>
-
-            <svg id="heaterSvg" viewBox="0 0 760 440" aria-label="Diagrama técnico de calefón">
-              <!-- Gabinete -->
-              <rect x="190" y="65" width="320" height="310" rx="6" fill="#ffffff" stroke="#111827" stroke-width="2.5" />
-
-              <!-- Extractor superior (Tiro inducido) -->
-              <g id="fanTop" style="display:none;">
-                <rect x="295" y="25" width="110" height="40" fill="#f4f6f8" stroke="#111827" stroke-width="2" />
-                <text x="350" y="49" text-anchor="middle" font-size="11" font-weight="bold">EXTRACTOR SUP.</text>
-              </g>
-
-              <!-- Collarín y ducto evacuación -->
-              <rect x="315" y="65" width="70" height="16" fill="#e5e7eb" stroke="#111827" stroke-width="2" />
-              <rect id="fluePipe" x="322" y="8" width="56" height="57" fill="#ffffff" stroke="#111827" stroke-width="2" />
-              <rect id="redSiliconeSeal" x="312" y="62" width="76" height="6" fill="#dc2626" />
-              <text x="405" y="28" font-size="11" font-weight="bold">Ducto evacuación</text>
-              <text id="sealLabel" x="405" y="44" font-size="10" fill="#14532d" font-weight="bold">Sello silicona roja OK</text>
-
-              <!-- Sensor antirretorno / antireboco -->
-              <rect id="antiBackdraft" x="235" y="85" width="68" height="26" fill="#f4f6f8" stroke="#111827" stroke-width="2" />
-              <text x="269" y="102" text-anchor="middle" font-size="10" font-weight="bold">ANTIRRETORNO</text>
-
-              <!-- Serpentín -->
-              <path d="M235 130 H455 V152 H235 V174 H455 V196 H235" fill="none" stroke="#0f4c81" stroke-width="5" />
-              <text x="466" y="165" font-size="11" font-weight="bold">Serpentín</text>
-
-              <!-- Quemadores, bujía y sonda ionización -->
-              <rect x="240" y="218" width="210" height="22" fill="#e5e7eb" stroke="#111827" stroke-width="2" />
-              <text x="345" y="233" text-anchor="middle" font-size="11" font-weight="bold">QUEMADORES</text>
-
-              <!-- Llama -->
-              <polygon id="flameShape" points="285,216 293,194 301,216 315,216 323,192 331,216 345,216 353,194 361,216 375,216 383,192 391,216" fill="#f97316" stroke="#9a3412" stroke-width="1.5" style="display:none;" />
-
-              <!-- Chispa -->
-              <circle id="sparkDot" cx="270" cy="202" r="7" fill="#eab308" stroke="#111827" stroke-width="1.5" style="display:none;" />
-              <text x="222" y="205" font-size="10" font-weight="bold">Chispa/Ioniz.</text>
-
-              <!-- Extractor inferior (Tiro forzado) -->
-              <g id="fanBottom" style="display:none;">
-                <rect x="295" y="255" width="110" height="32" fill="#f4f6f8" stroke="#111827" stroke-width="2" />
-                <text x="350" y="275" text-anchor="middle" font-size="11" font-weight="bold">EXTRACTOR INF.</text>
-              </g>
-
-              <!-- Presóstato -->
-              <rect id="pressureSwitch" x="535" y="130" width="175" height="62" fill="#ffffff" stroke="#111827" stroke-width="2" />
-              <text x="622" y="150" text-anchor="middle" font-size="11" font-weight="bold">PRESÓSTATO</text>
-              <text id="psStatusText" x="622" y="170" text-anchor="middle" font-size="10">Reposo / Abierto</text>
-              <line x1="380" y1="270" x2="535" y2="160" stroke="#4b5563" stroke-width="1.5" stroke-dasharray="4,3" />
-
-              <!-- Módulo de control -->
-              <rect x="535" y="215" width="175" height="75" fill="#f4f6f8" stroke="#111827" stroke-width="2" />
-              <text x="622" y="236" text-anchor="middle" font-size="11" font-weight="bold">MÓDULO CONTROL</text>
-              <text id="modStateText" x="622" y="256" text-anchor="middle" font-size="10" font-weight="bold">ESPERA</text>
-              <text id="timerText" x="622" y="275" text-anchor="middle" font-size="10">Chispa: 0.0 s</text>
-
-              <!-- Cuerpo de agua / Tonka -->
-              <rect id="waterBody" x="225" y="305" width="165" height="58" fill="#ffffff" stroke="#111827" stroke-width="2" />
-              <text id="waterBodyTitle" x="307" y="326" text-anchor="middle" font-size="10" font-weight="bold">CUERPO AGUA + MEMBRANA</text>
-              <text id="waterBodySub" x="307" y="344" text-anchor="middle" font-size="10">Eje/prensa -> Microswitch</text>
-
-              <!-- Electroválvula gas -->
-              <rect id="gasValve" x="405" y="305" width="95" height="58" fill="#ffffff" stroke="#111827" stroke-width="2" />
-              <text x="452" y="326" text-anchor="middle" font-size="10" font-weight="bold">ELECTROVÁLVULA</text>
-              <text id="gasValveText" x="452" y="345" text-anchor="middle" font-size="10" font-weight="bold">CERRADA</text>
-
-              <!-- Tuberías inferiores -->
-              <line x1="90" y1="334" x2="225" y2="334" stroke="#0284c7" stroke-width="4" />
-              <text x="55" y="324" font-size="10" font-weight="bold">Agua fría</text>
-
-              <line x1="345" y1="130" x2="345" y2="115" stroke="#dc2626" stroke-width="4" />
-              <text x="200" y="134" font-size="10" font-weight="bold">Agua caliente</text>
-
-              <line x1="452" y1="363" x2="452" y2="405" stroke="#111827" stroke-width="4" />
-              <text x="462" y="396" font-size="10" font-weight="bold">Ingreso Gas</text>
-            </svg>
-          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+            IC2 Capacitaciones · ic2capacitaciones.cl
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white mt-2">
+            Videoteca Técnica Interactiva por Categoría
+          </h2>
+          <p class="text-sm text-slate-400 mt-1">
+            Filtre por tipo de procedimiento, seleccione un video para verlo directamente en la aplicación, califíquelo y revise o aporte comentarios técnicos.
+          </p>
         </div>
 
-        <div>
-          <div class="card">
-            <h2>Estado y Secuencia Operativa</h2>
-            <div id="simStatusBox" class="status-box">
-              <strong>Estado:</strong> En espera de apertura de llave de agua caliente.
-            </div>
-            <ol id="simSteps" class="step-list"></ol>
-          </div>
-
-          <div class="card">
-            <h2>Manómetro en U (Columna de Agua — mmH₂O)</h2>
-            <div class="controls-row">
-              <button id="btnManoToggle">Conectar / Desconectar Manómetro</button>
-              <span id="manoRefBadge" class="badge">Ref. GLP: 280 mmH₂O</span>
-            </div>
-            <svg viewBox="0 0 360 175" aria-label="Manómetro en U">
-              <rect x="18" y="12" width="324" height="150" fill="#ffffff" stroke="#111827" stroke-width="1.5" />
-              <!-- Tubo en U -->
-              <path d="M95 35 V125 A25 25 0 0 0 145 125 V35" fill="none" stroke="#111827" stroke-width="16" stroke-linecap="round" />
-              <path d="M95 35 V125 A25 25 0 0 0 145 125 V35" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" />
-              <!-- Columna izquierda -->
-              <rect id="manoLeftCol" x="90" y="85" width="10" height="42" fill="#0284c7" />
-              <!-- Columna derecha -->
-              <rect id="manoRightCol" x="140" y="85" width="10" height="42" fill="#0284c7" />
-
-              <text x="175" y="45" font-size="12" font-weight="bold">Presión medida:</text>
-              <text id="manoValueText" x="175" y="72" font-size="18" font-weight="800">0 mmH₂O</text>
-              <text id="manoDiagText" x="175" y="102" font-size="11">Manómetro desconectado</text>
-              <text id="manoRangeText" x="175" y="126" font-size="10" fill="#4b5563">Rango nominal GLP: 280 mmH₂O | GN: 180 mmH₂O</text>
-            </svg>
-          </div>
+        <!-- Accesos directos a las 3 carpetas de Google Drive -->
+        <div class="flex flex-wrap gap-2 text-xs">
+          <a href="https://drive.google.com/drive/folders/1z5sUCUQq4pfgg9bu1CFdsYJNTFjlAI_c?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 font-semibold transition">
+            Carpeta Drive 1 ↗
+          </a>
+          <a href="https://drive.google.com/drive/folders/1g4SaoQxBfPYg3V4s3ch104DmGGTsie4n?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 font-semibold transition">
+            Carpeta Drive 2 ↗
+          </a>
+          <a href="https://drive.google.com/drive/folders/1czZ5u2UKLkJDkCLbiamjcqG_O3j9kIbS?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-semibold transition">
+            Carpeta Drive 3 ↗
+          </a>
         </div>
       </div>
-    </section>
 
-    <!-- MÓDULO 2: MEDICIONES CON MULTÍMETRO -->
-    <section id="tab-meter" class="module">
-      <div class="grid-2">
-        <div class="card">
-          <h2>Banco de Pruebas con Multímetro</h2>
-          <div class="controls-row">
-            <select id="meterMode">
-              <option value="continuity">Modo Continuidad (Beep / Ω bajo)</option>
-              <option value="resistance">Modo Resistencia (Ω — Bobinas / Sensores)</option>
-              <option value="voltage">Modo Tensión DC/AC (V — Alimentación / Señal)</option>
-              <option value="insulation">Modo Aislación (MΩ — vs. Masa/Carcasa)</option>
-            </select>
-
-            <select id="meterTarget">
-              <option value="microswitch">Microswitch cuerpo de agua / Tonka</option>
-              <option value="pressostat">Presóstato (membrana + contacto)</option>
-              <option value="solenoid">Bobina electroválvula gas</option>
-              <option value="backdraft">Sensor térmico antirretorno / antireboco</option>
-              <option value="ionization">Sonda de ionización / electrodo</option>
-            </select>
-          </div>
-
-          <div class="controls-row">
-            <label><input type="checkbox" id="meterFaultToggle"> Simular componente abierto / dañado</label>
-            <button id="btnMeasure" class="primary">Ejecutar Medición</button>
-          </div>
-
-          <div id="meterDisplay" class="meter-readout">---</div>
-          <div id="meterExplanation" class="status-box">
-            Seleccione modo y componente para verificar lectura esperada, criterio técnico y precaución de seguridad.
-          </div>
-        </div>
-
-        <div class="card">
-          <h2>Guía Práctica de Diagnóstico Eléctrico</h2>
-          <ul class="step-list">
-            <li><strong>Continuidad vs. Resistencia:</strong> La continuidad verifica camino eléctrico continuo inmediato; la resistencia (Ω) permite detectar espiras en cortocircuito o valores fuera de rango en bobinas.</li>
-            <li><strong>Aislación a masa:</strong> Verificar siempre entre borne activo y carcasa metálica del calefón/extractor para descartar derivaciones a tierra o humedad.</li>
-            <li><strong>Orden lógico de diagnóstico:</strong> Comprobar primero alimentación y <em>microswitch</em>, luego presóstato (en tiro forzado/inducido), después electroválvula y finalmente sonda de ionización o sensor antirretorno.</li>
-          </ul>
-        </div>
+      <!-- Filtros por tipo / categoría de video -->
+      <div id="video-category-filters" class="flex flex-wrap gap-2 mt-4">
+        <button onclick="setVideoCategory('Todos')" data-cat="Todos" class="vid-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white transition">
+          Todos
+        </button>
+        <button onclick="setVideoCategory('Funcionamiento y Tiro')" data-cat="Funcionamiento y Tiro" class="vid-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+          Funcionamiento y Tiro
+        </button>
+        <button onclick="setVideoCategory('Mantención y Limpieza')" data-cat="Mantención y Limpieza" class="vid-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+          Mantención y Limpieza
+        </button>
+        <button onclick="setVideoCategory('Diagnóstico y Multímetro')" data-cat="Diagnóstico y Multímetro" class="vid-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+          Diagnóstico y Multímetro
+        </button>
+        <button onclick="setVideoCategory('Normativa, Instalación y Sistemas')" data-cat="Normativa, Instalación y Sistemas" class="vid-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+          Normativa, Instalación y Sistemas
+        </button>
       </div>
-    </section>
 
-    <!-- MÓDULO 3: LIMPIEZA DE SERPENTÍN -->
-    <section id="tab-coil" class="module">
-      <div class="card">
-        <h2>Limpieza Interior de Serpentín (Sarro y Sales Calcáreas)</h2>
-        <div class="controls-row">
-          <button id="btnCoilMethodSoft" class="primary">1. Vinagre tinto y bicarbonato (Suave)</button>
-          <button id="btnCoilMethodAcid">2. Ácido muriático diluido (Último recurso)</button>
+      <!-- Agregar video personalizado a la biblioteca -->
+      <form onsubmit="addCustomVideo(event)" class="mt-4 bg-slate-950 border border-slate-800 rounded-2xl p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-end">
+        <div class="lg:col-span-3">
+          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Título del Video</label>
+          <input id="custom-video-title" type="text" required placeholder="Ej. Curso completo de fallas y reparación de Calefont" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-sky-500" />
         </div>
-        <div id="coilGuideBox" class="status-box"></div>
-      </div>
-    </section>
-
-    <!-- MÓDULO 4: VIDEOTECA Y COMENTARIOS -->
-    <section id="tab-videos" class="module">
-      <div class="grid-2">
-        <div>
-          <div class="card">
-            <h2>Videoteca Técnica IC2 Capacitaciones</h2>
-            <div class="controls-row">
-              <select id="videoCategoryFilter">
-                <option value="ALL">Todos los tipos de video</option>
-                <option value="Funcionamiento">Funcionamiento y encendido</option>
-                <option value="Tiro Forzado">Tiro forzado / presóstato</option>
-                <option value="Mantención">Mantención y limpieza serpentín</option>
-                <option value="Instrumentación">Multímetro y manómetro</option>
-                <option value="Instalación y Norma">Instalación, soldadura y normativa</option>
-              </select>
-            </div>
-            <div id="videoList" class="video-list"></div>
-          </div>
+        <div class="lg:col-span-3">
+          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Categoría</label>
+          <select id="custom-video-category" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-sky-500">
+            <option value="Funcionamiento y Tiro">Funcionamiento y Tiro</option>
+            <option value="Mantención y Limpieza">Mantención y Limpieza</option>
+            <option value="Diagnóstico y Multímetro">Diagnóstico y Multímetro</option>
+            <option value="Normativa, Instalación y Sistemas">Normativa, Instalación y Sistemas</option>
+          </select>
         </div>
-
-        <div>
-          <div class="card">
-            <h2 id="selectedVideoTitle">Seleccione un video</h2>
-            <p id="selectedVideoDesc" class="video-meta"></p>
-
-            <div class="controls-row" style="margin-top:10px;">
-              <a id="driveExternalLink" href="#" target="_blank" rel="noopener noreferrer">Abrir en Google Drive</a>
-              <label style="margin:0;">
-                Cargar .mp4 local:
-                <input type="file" id="localVideoInput" accept="video/mp4,video/webm,video/*">
-              </label>
-            </div>
-
-            <div id="playerContainer" style="margin-top:10px;"></div>
-          </div>
-
-          <div class="card">
-            <h3>Calificación y Aportes Técnicos</h3>
-            <div class="controls-row">
-              <select id="ratingInput">
-                <option value="5">★★★★★ (5/5 — Muy útil para clase)</option>
-                <option value="4">★★★★☆ (4/5 — Buen aporte)</option>
-                <option value="3">★★★☆☆ (3/5 — Complementario)</option>
-                <option value="2">★★☆☆☆ (2/5 — Revisar detalle)</option>
-                <option value="1">★☆☆☆☆ (1/5 — Observación)</option>
-              </select>
-              <input type="text" id="authorInput" placeholder="Nombre / Instructor / Alumno" style="flex:1; min-width:160px;">
-            </div>
-            <div class="controls-row">
-              <textarea id="commentInput" rows="2" placeholder="Escriba un comentario técnico o aporte para el grupo..." style="width:100%;"></textarea>
-            </div>
-            <button id="btnAddComment" class="primary">Guardar calificación y comentario</button>
-
-            <div id="commentsList" style="margin-top:12px;"></div>
-          </div>
+        <div class="lg:col-span-3">
+          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Enlace Google Drive / Video</label>
+          <input id="custom-video-url" type="url" required placeholder="https://drive.google.com/..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-sky-500" />
         </div>
-      </div>
-    </section>
-  </main>
+        <div class="lg:col-span-2">
+          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Nota técnica</label>
+          <input id="custom-video-summary" type="text" placeholder="Resumen breve..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-sky-500" />
+        </div>
+        <div class="lg:col-span-1">
+          <button type="submit" class="w-full py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white transition">
+            + Agregar
+          </button>
+        </div>
+      </form>
 
-  <script>
-    // --- NAVEGACIÓN DE PESTAÑAS ---
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".module").forEach(m => m.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 mt-5">
+<!-- ... existing code ... -->
+      const custom = (userVideoStore[video.id] && userVideoStore[video.id].comments) || [];
+      return [...video.seedComments, ...custom];
+    }
+
+    function getAllVideos() {
+      const customVideos = (userVideoStore._customVideos || []).map((cv) => ({
+        ...cv,
+        seedComments: cv.seedComments || []
+      }));
+      return [...VIDEO_CATALOG, ...customVideos];
+    }
+
+    function extractDriveId(url) {
+      if (!url) return '';
+      const fileMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (fileMatch) return fileMatch[1];
+      const folderMatch = url.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+      if (folderMatch) return folderMatch[1];
+      const idParam = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      return idParam ? idParam[1] : '';
+    }
+
+    function addCustomVideo(event) {
+      event.preventDefault();
+      const title = document.getElementById('custom-video-title').value.trim();
+      const category = document.getElementById('custom-video-category').value;
+      const driveUrl = document.getElementById('custom-video-url').value.trim();
+      const summary = document.getElementById('custom-video-summary').value.trim() || 'Video técnico agregado por el usuario para capacitación y consulta.';
+      if (!title || !driveUrl) return;
+
+      const id = 'vid-custom-' + Date.now();
+      const driveId = extractDriveId(driveUrl);
+      if (!userVideoStore._customVideos) {
+        userVideoStore._customVideos = [];
+      }
+      userVideoStore._customVideos.push({
+        id,
+        title,
+        category,
+        folder: 'Enlace Agregado',
+        driveId,
+        driveUrl,
+        summary,
+        seedComments: []
       });
-    });
+      saveUserVideoStore();
 
-    // --- SIMULADOR DE CALEFÓN ---
-    const state = {
-      waterOpen: false,
-      phase: "IDLE", // IDLE, FAN_CHECK, SPARKING, RUNNING, LOCKOUT, BACKDRAFT_CUT, POST_PURGE
-      elapsed: 0,
-      sparkElapsed: 0,
-      postPurgeElapsed: 0,
-      backdraftElapsed: 0,
-      manoConnected: false
-    };
+      document.getElementById('custom-video-title').value = '';
+      document.getElementById('custom-video-url').value = '';
+      document.getElementById('custom-video-summary').value = '';
 
-    const els = {
-      heaterType: document.getElementById("heaterType"),
-      waterSensorType: document.getElementById("waterSensorType"),
-      gasType: document.getElementById("gasType"),
-      btnWaterToggle: document.getElementById("btnWaterToggle"),
-      btnResetSim: document.getElementById("btnResetSim"),
-      chkNoFlame: document.getElementById("chkNoFlame"),
-      chkFanFail: document.getElementById("chkFanFail"),
-      chkNoFlueSeal: document.getElementById("chkNoFlueSeal"),
-      fanTop: document.getElementById("fanTop"),
-      fanBottom: document.getElementById("fanBottom"),
-      redSiliconeSeal: document.getElementById("redSiliconeSeal"),
-      sealLabel: document.getElementById("sealLabel"),
-      flameShape: document.getElementById("flameShape"),
-      sparkDot: document.getElementById("sparkDot"),
-      psStatusText: document.getElementById("psStatusText"),
-      modStateText: document.getElementById("modStateText"),
-      timerText: document.getElementById("timerText"),
-      waterBodyTitle: document.getElementById("waterBodyTitle"),
-      waterBodySub: document.getElementById("waterBodySub"),
-      gasValveText: document.getElementById("gasValveText"),
-      simStatusBox: document.getElementById("simStatusBox"),
-      simSteps: document.getElementById("simSteps"),
-      btnManoToggle: document.getElementById("btnManoToggle"),
-      manoRefBadge: document.getElementById("manoRefBadge"),
-      manoLeftCol: document.getElementById("manoLeftCol"),
-      manoRightCol: document.getElementById("manoRightCol"),
-      manoValueText: document.getElementById("manoValueText"),
-      manoDiagText: document.getElementById("manoDiagText"),
-      manoRangeText: document.getElementById("manoRangeText")
-    };
-
-    function resetSim(keepWater = false) {
-      if (!keepWater) state.waterOpen = false;
-      state.phase = state.waterOpen ? "START" : "IDLE";
-      state.elapsed = 0;
-      state.sparkElapsed = 0;
-      state.postPurgeElapsed = 0;
-      state.backdraftElapsed = 0;
-      updateSimUI();
-    }
-
-    els.btnWaterToggle.addEventListener("click", () => {
-      if (!state.waterOpen) {
-        state.waterOpen = true;
-        state.phase = "START";
-        state.elapsed = 0;
-        state.sparkElapsed = 0;
-        state.backdraftElapsed = 0;
-      } else {
-        state.waterOpen = false;
-        const hType = els.heaterType.value;
-        if ((hType === "forzado" || hType === "inducido") && !els.chkFanFail.checked && state.phase === "RUNNING") {
-          state.phase = "POST_PURGE";
-          state.postPurgeElapsed = 0;
-        } else {
-          state.phase = "IDLE";
-        }
-      }
-      updateSimUI();
-    });
-
-    els.btnResetSim.addEventListener("click", () => resetSim(false));
-    [els.heaterType, els.waterSensorType, els.gasType, els.chkNoFlame, els.chkFanFail, els.chkNoFlueSeal].forEach(el => {
-      el.addEventListener("change", () => resetSim(state.waterOpen));
-    });
-
-    els.btnManoToggle.addEventListener("click", () => {
-      state.manoConnected = !state.manoConnected;
-      updateSimUI();
-    });
-
-    setInterval(() => {
-      const dt = 0.2;
-      const hType = els.heaterType.value;
-      const hasFan = (hType === "forzado" || hType === "inducido");
-
-      if (state.waterOpen) {
-        state.elapsed += dt;
-
-        if (state.phase === "START") {
-          if (hasFan) {
-            state.phase = "FAN_CHECK";
-          } else {
-            state.phase = "SPARKING";
-            state.sparkElapsed = 0;
-          }
-        } else if (state.phase === "FAN_CHECK") {
-          if (els.chkFanFail.checked) {
-            state.phase = "FAN_LOCKOUT";
-          } else if (state.elapsed >= 1.0) {
-            state.phase = "SPARKING";
-            state.sparkElapsed = 0;
-          }
-        } else if (state.phase === "SPARKING") {
-          state.sparkElapsed += dt;
-          if (els.chkNoFlame.checked) {
-            if (state.sparkElapsed >= 8.5) {
-              state.phase = "LOCKOUT";
-            }
-          } else {
-            if (state.sparkElapsed >= 1.2) {
-              state.phase = "RUNNING";
-            }
-          }
-        } else if (state.phase === "RUNNING") {
-          if (els.chkNoFlueSeal.checked) {
-            state.backdraftElapsed += dt;
-            if (state.backdraftElapsed >= 2.4) {
-              state.phase = "BACKDRAFT_CUT";
-            }
-          }
-        }
-      } else if (state.phase === "POST_PURGE") {
-        state.postPurgeElapsed += dt;
-        if (state.postPurgeElapsed >= 3.0) {
-          state.phase = "IDLE";
-        }
-      }
-
-      updateSimUI();
-    }, 200);
-
-    function updateSimUI() {
-      const hType = els.heaterType.value;
-      const wType = els.waterSensorType.value;
-      const gType = els.gasType.value;
-      const hasFan = (hType === "forzado" || hType === "inducido");
-
-      els.btnWaterToggle.textContent = state.waterOpen ? "Cerrar Agua (Encendido)" : "Abrir Agua (Apagado)";
-      els.btnWaterToggle.classList.toggle("active-toggle", state.waterOpen);
-
-      els.fanTop.style.display = (hType === "inducido") ? "block" : "none";
-      els.fanBottom.style.display = (hType === "forzado") ? "block" : "none";
-
-      if (wType === "membrana") {
-        els.waterBodyTitle.textContent = "CUERPO AGUA + MEMBRANA";
-        els.waterBodySub.textContent = "Eje / prensa activa microswitch";
-      } else {
-        els.waterBodyTitle.textContent = "VÁLVULA TONKA + 2 MANGUERAS";
-        els.waterBodySub.textContent = "Cuerpo Venturi acciona microswitch";
-      }
-
-      if (els.chkNoFlueSeal.checked) {
-        els.redSiliconeSeal.setAttribute("fill", "#ffffff");
-        els.sealLabel.textContent = "SIN SELLO SILICONA ROJA";
-        els.sealLabel.setAttribute("fill", "#991b1b");
-      } else {
-        els.redSiliconeSeal.setAttribute("fill", "#dc2626");
-        els.sealLabel.textContent = "Sello silicona roja OK";
-        els.sealLabel.setAttribute("fill", "#14532d");
-      }
-
-      const fanRunning = (hasFan && !els.chkFanFail.checked && (state.waterOpen && state.phase !== "FAN_LOCKOUT" || state.phase === "POST_PURGE"));
-      els.psStatusText.textContent = !hasFan
-        ? "No aplica (Tiro natural)"
-        : (fanRunning ? "Membrana activa -> OK" : (els.chkFanFail.checked ? "SIN CONFIRMACIÓN (FALLA)" : "Abierto / Sin flujo"));
-
-      const isSparking = (state.phase === "SPARKING");
-      const isRunning = (state.phase === "RUNNING");
-      const gasOpen = (isSparking || isRunning);
-
-      els.sparkDot.style.display = isSparking ? "block" : "none";
-      els.flameShape.style.display = isRunning ? "block" : "none";
-      els.gasValveText.textContent = gasOpen ? "ABIERTA" : "CERRADA";
-      els.modStateText.textContent = state.phase;
-      els.timerText.textContent = `Chispa: ${state.sparkElapsed.toFixed(1)} s / 8.5 s máx.`;
-
-      let statusText = "";
-      let boxClass = "status-box";
-      let steps = [];
-
-      if (state.phase === "IDLE") {
-        statusText = "Sistema en reposo. Chispa y electroválvula cerradas.";
-        steps = [
-          "1. Sin circulación de agua: microswitch abierto y electroválvula cerrada.",
-          "2. Al abrir llave de agua caliente, el sensor hidráulico accionará el microswitch."
-        ];
-      } else if (state.phase === "FAN_CHECK") {
-        boxClass = "status-box ok";
-        statusText = "Paso 1/2: Agua detectada -> Arrancando extractor y verificando membrana de presóstato.";
-        steps = [
-          "1. Microswitch cerrado por paso de agua.",
-          "2. Extractor energizado antes de habilitar chispa ni gas.",
-          "3. Presóstato confirmando extracción por manguera."
-        ];
-      } else if (state.phase === "FAN_LOCKOUT") {
-        boxClass = "status-box err";
-        statusText = "Bloqueo de seguridad: Extractor no arranca o presóstato no confirma. Chispa y gas bloqueados.";
-        steps = [
-          "Revisar motor extractor, manguera del presóstato y membrana interna."
-        ];
-      } else if (state.phase === "SPARKING") {
-        boxClass = "status-box warn";
-        statusText = `Encendido activo (${state.sparkElapsed.toFixed(1)} s): Tren de chispa acotado (máx. ~8–10 s) y electroválvula habilitada.`;
-        steps = [
-          "Tren de chispa activo durante ventana máxima de ~8–10 segundos.",
-          "Sonda de ionización monitoreando presencia de llama."
-        ];
-      } else if (state.phase === "RUNNING") {
-        boxClass = "status-box ok";
-        statusText = "Llama estable confirmada por sonda de ionización (chispa detenida, gas abierto).";
-        steps = [
-          "Sonda de ionización realimenta al módulo y mantiene electroválvula abierta.",
-          els.chkNoFlueSeal.checked
-            ? `¡Atención! Sin sello de silicona roja / ducto: retroceso en ${Math.max(0, 2.4 - state.backdraftElapsed).toFixed(1)} s.`
-            : "Evacuación normal por collarín sellado con silicona roja de alta temperatura."
-        ];
-      } else if (state.phase === "LOCKOUT") {
-        boxClass = "status-box err";
-        statusText = "Corte por falla de encendido (~8–10 s): Sonda no detectó llama; electroválvula cerrada por seguridad.";
-        steps = [
-          "Verificar suministro de gas, presión en manómetro en U, bujía y sonda de ionización."
-        ];
-      } else if (state.phase === "BACKDRAFT_CUT") {
-        boxClass = "status-box err";
-        statusText = "Corte por sensor antirretorno / antireboco: Retroceso de gases detectado; circuito abierto y gas cortado.";
-        steps = [
-          "Verificar montaje del ducto de evacuación y sellado del collarín con silicona roja de alta temperatura."
-        ];
-      } else if (state.phase === "POST_PURGE") {
-        boxClass = "status-box ok";
-        statusText = `Post-barrido activo (${state.postPurgeElapsed.toFixed(1)} s / 3.0 s): Extractor evacua gases residuales tras cerrar agua.`;
-        steps = [
-          "Llama apagada y gas cerrado; extractor finalizando evacuación térmica."
-        ];
-      }
-
-      els.simStatusBox.className = boxClass;
-      els.simStatusBox.innerHTML = `<strong>Estado:</strong> ${statusText}`;
-      els.simSteps.innerHTML = steps.map(s => `<li>${s}</li>`).join("");
-
-      // --- MANÓMETRO EN U ---
-      const refVal = (gType === "GLP") ? 280 : 180;
-      els.manoRefBadge.textContent = `Ref. ${gType}: ${refVal} mmH₂O`;
-      els.manoRangeText.textContent = `Rango nominal GLP: 280 mmH₂O | GN: 180 mmH₂O`;
-
-      if (!state.manoConnected) {
-        els.manoValueText.textContent = "--- mmH₂O";
-        els.manoDiagText.textContent = "Manómetro desconectado";
-        els.manoLeftCol.setAttribute("y", 88);
-        els.manoLeftCol.setAttribute("height", 39);
-        els.manoRightCol.setAttribute("y", 88);
-        els.manoRightCol.setAttribute("height", 39);
-      } else {
-        const measured = gasOpen ? refVal : 0;
-        const delta = Math.round((measured / 300) * 28);
-        els.manoLeftCol.setAttribute("y", 88 + delta);
-        els.manoLeftCol.setAttribute("height", Math.max(8, 39 - delta));
-        els.manoRightCol.setAttribute("y", 88 - delta);
-        els.manoRightCol.setAttribute("height", Math.min(65, 39 + delta));
-        els.manoValueText.textContent = `${measured} mmH₂O`;
-        els.manoDiagText.textContent = gasOpen
-          ? `Presión dinámica nominal ${gType} (${refVal} mmH₂O)`
-          : "Sin presión de gas abierta (0 mmH₂O)";
-      }
-    }
-
-    updateSimUI();
-
-    // --- MÓDULO 2: MEDICIONES CON MULTÍMETRO ---
-    const meterSpecs = {
-      microswitch: {
-        okCont: "CONTINUIDAD OK (0.1 Ω — CERRADO)",
-        faultCont: "SIN CONTINUIDAD (OL — ABIERTO)",
-        okRes: "0.2 Ω",
-        faultRes: "OL (Abierto)",
-        okVolt: "3.0 VDC / Señal activa",
-        faultVolt: "0.0 VDC (Sin señal)",
-        okIns: "> 200 MΩ",
-        faultIns: "0.4 MΩ (Derivación)",
-        note: "Comprobar accionamiento mecánico del eje/prensa (membrana) o vacío/flujo en Venturi (Tonka)."
-      },
-      pressostat: {
-        okCont: "CONTACTO CERRADO (0.1 Ω)",
-        faultCont: "NO CIERRA CONTACTO (OL)",
-        okRes: "0.1 Ω",
-        faultRes: "OL (Membrana/contacto)",
-        okVolt: "Señal habilitada al módulo",
-        faultVolt: "0.0 V (Bloquea chispa)",
-        okIns: "> 200 MΩ",
-        faultIns: "1.2 MΩ",
-        note: "Verificar manguera sin obstrucciones ni grietas y membrana íntegra al funcionar el extractor."
-      },
-      solenoid: {
-        okCont: "BOBINA CONTINUA (OK)",
-        faultCont: "BOBINA ABIERTA (OL)",
-        okRes: "28.5 Ω (Rango nominal)",
-        faultRes: "OL / 2.1 Ω (Dañada)",
-        okVolt: "Pulso encendido / Retención OK",
-        faultVolt: "Sin apertura de válvula",
-        okIns: "> 500 MΩ",
-        faultIns: "0.8 MΩ a carcasa",
-        note: "Comparar modo continuidad con medición óhmica (Ω) para detectar espiras dañadas o circuito abierto."
-      },
-      backdraft: {
-        okCont: "CIRCUITO CERRADO (0.2 Ω)",
-        faultCont: "ABIERTO POR TEMPERATURA / FALLA (OL)",
-        okRes: "0.2 Ω",
-        faultRes: "OL (Abierto)",
-        okVolt: "Línea de seguridad cerrada",
-        faultVolt: "Corte de circuito activo",
-        okIns: "> 200 MΩ",
-        faultIns: "2.0 MΩ",
-        note: "Si abre en operación, revisar evacuación de gases y sellado del collarín con silicona roja de alta temperatura."
-      },
-      ionization: {
-        okCont: "ELECTRODO ÍNTEGRO",
-        faultCont: "ELECTRODO / AISLADOR DAÑADO",
-        okRes: "0.5 Ω (vástago) / Aislado a tierra",
-        faultRes: "Fuga a masa / Carbonilla",
-        okVolt: "Corriente de llama / ionización presente",
-        faultVolt: "Sin detección de llama",
-        okIns: "> 200 MΩ (cerámica limpia)",
-        faultIns: "< 10 MΩ (suciedad/humedad)",
-        note: "Limpiar depósito carbonoso en punta y verificar aislación cerámica antes de reemplazar."
-      }
-    };
-
-    function runMultimeter() {
-      const mode = document.getElementById("meterMode").value;
-      const target = document.getElementById("meterTarget").value;
-      const fault = document.getElementById("meterFaultToggle").checked;
-      const spec = meterSpecs[target];
-
-      let reading = "";
-      if (mode === "continuity") reading = fault ? spec.faultCont : spec.okCont;
-      if (mode === "resistance") reading = fault ? spec.faultRes : spec.okRes;
-      if (mode === "voltage") reading = fault ? spec.faultVolt : spec.okVolt;
-      if (mode === "insulation") reading = fault ? spec.faultIns : spec.okIns;
-
-      const disp = document.getElementById("meterDisplay");
-      disp.textContent = reading;
-      disp.style.color = fault ? "#7f1d1d" : "#14532d";
-
-      const exp = document.getElementById("meterExplanation");
-      exp.className = fault ? "status-box err" : "status-box ok";
-      exp.innerHTML = `<strong>${fault ? "Falla detectada" : "Condición normal"}:</strong> ${spec.note}`;
-    }
-
-    document.getElementById("btnMeasure").addEventListener("click", runMultimeter);
-    document.getElementById("meterMode").addEventListener("change", runMultimeter);
-    document.getElementById("meterTarget").addEventListener("change", runMultimeter);
-    document.getElementById("meterFaultToggle").addEventListener("change", runMultimeter);
-    runMultimeter();
-
-    // --- MÓDULO 3: LIMPIEZA DE SERPENTÍN ---
-    const coilSoftBtn = document.getElementById("btnCoilMethodSoft");
-    const coilAcidBtn = document.getElementById("btnCoilMethodAcid");
-    const coilBox = document.getElementById("coilGuideBox");
-
-    function setCoilGuide(method) {
-      if (method === "soft") {
-        coilSoftBtn.classList.add("primary");
-        coilAcidBtn.classList.remove("primary");
-        coilBox.className = "status-box ok";
-        coilBox.innerHTML = `
-          <strong>Alternativa suave — Vinagre tinto y bicarbonato:</strong>
-          <ol class="step-list">
-            <li>Desmontar/aislar el serpentín y proteger o'rings, juntas y componentes eléctricos.</li>
-            <li>Aplicar solución con vinagre tinto para ablandar sarro e incrustaciones calcáreas.</li>
-            <li>Si se combina con bicarbonato, considerar la efervescencia (liberación de CO₂) y trabajar en lugar ventilado.</li>
-            <li>Enjuagar abundantemente con agua limpia y verificar ausencia de fugas al rearmar.</li>
-          </ol>
-        `;
-      } else {
-        coilAcidBtn.classList.add("primary");
-        coilSoftBtn.classList.remove("primary");
-        coilBox.className = "status-box warn";
-        coilBox.innerHTML = `
-          <strong>Último recurso — Ácido muriático diluido en agua:</strong>
-          <ol class="step-list">
-            <li>Usar <strong>solo cuando no basten</strong> los métodos suaves anteriores y con equipo de protección personal (guantes, protección ocular y ventilación).</li>
-            <li>Trabajar siempre <strong>bien diluido en agua</strong> y con <strong>tiempo de contacto breve</strong> para evitar atacar el metal base, soldaduras, o'rings o juntas.</li>
-            <li>Neutralizar y enjuagar con abundante agua limpia hasta eliminar todo residuo ácido antes de poner en servicio.</li>
-          </ol>
-        `;
-      }
-    }
-
-    coilSoftBtn.addEventListener("click", () => setCoilGuide("soft"));
-    coilAcidBtn.addEventListener("click", () => setCoilGuide("acid"));
-    setCoilGuide("soft");
-
-    // --- MÓDULO 4: VIDEOTECA Y COMENTARIOS ---
-    const videos = [
-      {
-        id: "v1",
-        title: "Funcionamiento de calefont (fallas, electroválvula, serpentín y regulación)",
-        category: "Funcionamiento",
-        driveUrl: "https://drive.google.com/drive/folders/1z5sUCUQq4pfgg9bu1CFdsYJNTFjlAI_c?usp=sharing",
-        summary: "Revisión de fallas frecuentes, sensor de temperatura, fugas en cuerpo de agua, electroválvula solenoide de dos bobinas, serpentín y tornillos de regulación."
-      },
-      {
-        id: "v2",
-        title: "Funcionamiento de Calefont (3 V, ionización, sensores y Venturi)",
-        category: "Funcionamiento",
-        driveUrl: "https://drive.google.com/drive/folders/1z5sUCUQq4pfgg9bu1CFdsYJNTFjlAI_c?usp=sharing",
-        summary: "Arquitectura eléctrica/gas/agua, alimentación 3 V, electrodos de encendido e ionización, sensores térmicos de tiro/agua, termistor y reguladores."
-      },
-      {
-        id: "v3",
-        title: "Capacitación nuevos calefones Splendid 7 litros tiro forzado",
-        category: "Tiro Forzado",
-        driveUrl: "https://drive.google.com/drive/folders/1z5sUCUQq4pfgg9bu1CFdsYJNTFjlAI_c?usp=sharing",
-        summary: "Operación, características de extracción y sistemas de seguridad en equipos de tiro forzado de 7 litros."
-      },
-      {
-        id: "v4",
-        title: "Junker 1 — Simulación de fallas, ducto, Venturi y microswitch",
-        category: "Funcionamiento",
-        driveUrl: "https://drive.google.com/drive/folders/1z5sUCUQq4pfgg9bu1CFdsYJNTFjlAI_c?usp=sharing",
-        summary: "Falta de ducto de evacuación, obstrucción de Venturi/cuerpo de agua, regulación de microswitch y electroválvula piloto."
-      },
-      {
-        id: "v5",
-        title: "Junker 2 — Mantención de membrana, filtro, limpieza y hermeticidad",
-        category: "Mantención",
-        driveUrl: "https://drive.google.com/drive/folders/1z5sUCUQq4pfgg9bu1CFdsYJNTFjlAI_c?usp=sharing",
-        summary: "Revisión de membrana y filtro, limpieza y lubricación, armado, uso de limpia contacto y prueba de hermeticidad."
-      },
-      {
-        id: "v6",
-        title: "Medición de aislación vs. continuidad en bobinas y componentes",
-        category: "Instrumentación",
-        driveUrl: "https://drive.google.com/drive/folders/1g4SaoQxBfPYg3V4s3ch104DmGGTsie4n?usp=sharing",
-        summary: "Diferencia práctica entre modo continuidad y medición de resistencia / aislación en solenoides y circuitos."
-      },
-      {
-        id: "v7",
-        title: "Limpieza con ácido muriático — Precauciones y efecto en piezas",
-        category: "Mantención",
-        driveUrl: "https://drive.google.com/drive/folders/1g4SaoQxBfPYg3V4s3ch104DmGGTsie4n?usp=sharing",
-        summary: "Efecto del ácido muriático sobre incrustaciones y piezas metálicas; uso restringido como último recurso con dilución y enjuague."
-      },
-      {
-        id: "v8",
-        title: "Soldadura a la plata en tubería de cobre",
-        category: "Instalación y Norma",
-        driveUrl: "https://drive.google.com/drive/folders/1g4SaoQxBfPYg3V4s3ch104DmGGTsie4n?usp=sharing",
-        summary: "Preparación de tubería de cobre, limpieza, aplicación de fundente, aporte de soldadura a la plata y enfriamiento."
-      },
-      {
-        id: "v9",
-        title: "Guía para supervisar instalación de calefones Albin Trotter",
-        category: "Instalación y Norma",
-        driveUrl: "https://drive.google.com/drive/folders/1czZ5u2UKLkJDkCLbiamjcqG_O3j9kIbS?usp=sharing",
-        summary: "Compatibilidad de gas, cilindros de 15 kg vs. 45 kg, cobre con soldadura a la plata, llave de corte, ventilación y ductos."
-      },
-      {
-        id: "v10",
-        title: "¿Qué es una Inspección Periódica? (Manómetro en U, CO y tiro)",
-        category: "Instrumentación",
-        driveUrl: "https://drive.google.com/drive/folders/1czZ5u2UKLkJDkCLbiamjcqG_O3j9kIbS?usp=sharing",
-        summary: "Hermeticidad con manómetro columna de agua, medición de CO ambiente, detección de fugas, prueba de tiro y CO corregido."
-      },
-      {
-        id: "v11",
-        title: "Aspectos normativos referentes a calefones, calderas y proyectos de gas",
-        category: "Instalación y Norma",
-        driveUrl: "https://drive.google.com/drive/folders/1czZ5u2UKLkJDkCLbiamjcqG_O3j9kIbS?usp=sharing",
-        summary: "Lineamientos normativos y etapas principales en el desarrollo y ejecución de proyectos de gas."
-      }
-    ];
-
-    let selectedVideoId = videos[0].id;
-    let localVideoObjectUrl = null;
-    const STORAGE_KEY = "ic2_calefon_video_comments_v1";
-
-    function loadCommentsStore() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      } catch {
-        return {};
-      }
-    }
-
-    function saveCommentsStore(store) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-    }
-
-    function getAverageRating(videoId) {
-      const store = loadCommentsStore();
-      const list = store[videoId] || [];
-      if (!list.length) return "Sin calificaciones";
-      const avg = (list.reduce((acc, item) => acc + Number(item.rating || 0), 0) / list.length).toFixed(1);
-      return `${avg} / 5 (${list.length})`;
-    }
-
-    function renderVideoList() {
-      const filter = document.getElementById("videoCategoryFilter").value;
-      const listEl = document.getElementById("videoList");
-      const filtered = videos.filter(v => filter === "ALL" || v.category === filter);
-
-      listEl.innerHTML = filtered.map(v => `
-        <div class="video-item ${v.id === selectedVideoId ? "selected" : ""}" data-id="${v.id}">
-          <div><strong>${v.title}</strong></div>
-          <div class="video-meta">
-            <span class="badge">${v.category}</span> · Calificación: <strong>${getAverageRating(v.id)}</strong>
-          </div>
-        </div>
-      `).join("");
-
-      listEl.querySelectorAll(".video-item").forEach(item => {
-        item.addEventListener("click", () => {
-          selectedVideoId = item.dataset.id;
-          if (localVideoObjectUrl) {
-            URL.revokeObjectURL(localVideoObjectUrl);
-            localVideoObjectUrl = null;
-          }
-          document.getElementById("localVideoInput").value = "";
-          renderVideoList();
-          renderSelectedVideo();
-          renderComments();
-        });
-      });
-    }
-
-    function renderSelectedVideo() {
-      const v = videos.find(item => item.id === selectedVideoId) || videos[0];
-      document.getElementById("selectedVideoTitle").textContent = v.title;
-      document.getElementById("selectedVideoDesc").textContent = `${v.category} — ${v.summary}`;
-      document.getElementById("driveExternalLink").href = v.driveUrl;
-
-      const playerContainer = document.getElementById("playerContainer");
-      if (localVideoObjectUrl) {
-        playerContainer.innerHTML = `
-          <video controls src="${localVideoObjectUrl}" style="width:100%; max-height:340px; border:1.5px solid #111827; background:#000;"></video>
-        `;
-      } else {
-        playerContainer.innerHTML = `
-          <div class="status-box">
-            <strong>Reproducción directa desde Drive / archivo local:</strong><br>
-            Use el botón <em>"Abrir en Google Drive"</em> para ver el video en su carpeta o seleccione su archivo <code>.mp4</code> con <em>"Cargar .mp4 local"</em> para reproducirlo aquí mismo sin salir del simulador.
-          </div>
-        `;
-      }
-    }
-
-    function renderComments() {
-      const store = loadCommentsStore();
-      const list = store[selectedVideoId] || [];
-      const container = document.getElementById("commentsList");
-
-      if (!list.length) {
-        container.innerHTML = `<p class="video-meta">Aún no hay comentarios registrados para este video. Agregue un aporte técnico arriba.</p>`;
-        return;
-      }
-
-      container.innerHTML = list.map(item => `
-        <div class="comment-item">
-          <div>
-            <strong>${item.author || "Participante IC2"}</strong> ·
-            <span class="badge">${"★".repeat(Number(item.rating))}${"☆".repeat(5 - Number(item.rating))} (${item.rating}/5)</span>
-            <span class="video-meta">· ${item.date}</span>
-          </div>
-          <div style="margin-top:4px;">${item.comment}</div>
-        </div>
-      `).join("");
-    }
-
-    document.getElementById("videoCategoryFilter").addEventListener("change", renderVideoList);
-
-    document.getElementById("localVideoInput").addEventListener("change", e => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      if (localVideoObjectUrl) URL.revokeObjectURL(localVideoObjectUrl);
-      localVideoObjectUrl = URL.createObjectURL(file);
+      selectedVideoId = id;
+      renderVideoCatalog();
       renderSelectedVideo();
-    });
+    }
 
-    document.getElementById("btnAddComment").addEventListener("click", () => {
-      const rating = document.getElementById("ratingInput").value;
-      const author = document.getElementById("authorInput").value.trim() || "Instructor / Alumno";
-      const comment = document.getElementById("commentInput").value.trim();
+    function setVideoCategory(cat) {
+<!-- ... existing code ... -->
+    function renderVideoCatalog() {
+      const listEl = document.getElementById('video-catalog-list');
+      const allVideos = getAllVideos();
+      const filtered = activeVideoCategory === 'Todos'
+        ? allVideos
+        : allVideos.filter((v) => v.category === activeVideoCategory);
 
-      if (!comment) {
-        alert("Por favor escriba un comentario o aporte técnico antes de guardar.");
-        return;
+      listEl.innerHTML = filtered.map((v) => {
+<!-- ... existing code ... -->
+    function renderSelectedVideo() {
+      const allVideos = getAllVideos();
+      const video = allVideos.find((v) => v.id === selectedVideoId) || allVideos[0];
+      const comments = getVideoComments(video);
+      const avg = (comments.reduce((acc, c) => acc + Number(c.rating || 5), 0) / Math.max(1, comments.length)).toFixed(1);
+
+      document.getElementById('player-video-category').textContent = video.category;
+      document.getElementById('player-video-folder').textContent = video.folder;
+      document.getElementById('player-video-title').textContent = video.title;
+      document.getElementById('player-video-desc').textContent = video.summary;
+      document.getElementById('player-avg-rating').textContent = `★ ${avg}`;
+      document.getElementById('player-rating-count').textContent = `${comments.length} ${comments.length === 1 ? 'calificación' : 'calificaciones'}`;
+      document.getElementById('player-external-link').href = video.driveUrl;
+
+      const iframe = document.getElementById('drive-video-iframe');
+      if (video.driveId && video.driveUrl.includes('/file/d/')) {
+        iframe.src = `https://drive.google.com/file/d/${video.driveId}/preview`;
+      } else if (video.driveId) {
+        iframe.src = `https://drive.google.com/embeddedfolderview?id=${video.driveId}#list`;
+      } else {
+        iframe.src = video.driveUrl;
       }
 
-      const store = loadCommentsStore();
-      if (!store[selectedVideoId]) store[selectedVideoId] = [];
-      store[selectedVideoId].unshift({
-        rating,
-        author,
-        comment,
-        date: new Date().toLocaleDateString("es-CL")
-      });
-      saveCommentsStore(store);
-
-      document.getElementById("commentInput").value = "";
-      renderVideoList();
-      renderComments();
-    });
-
-    renderVideoList();
-    renderSelectedVideo();
-    renderComments();
-  </script>
-</body>
-</html>
+      const localVid = document.getElementById('local-procedure-video');
+<!-- ... existing code ... -->
