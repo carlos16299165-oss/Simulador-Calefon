@@ -135,4 +135,1203 @@
       padding: 0 20px;
     }
 
-    .tab-panel
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 980px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .card h2, .card h3 {
+      margin-top: 0;
+      color: #ffffff;
+    }
+
+    .sim-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .status-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #1e293b;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .status-pill.ok {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border-color: #22c55e;
+    }
+
+    .status-pill.warn {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border-color: #f59e0b;
+    }
+
+    .status-pill.err {
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+      border-color: #ef4444;
+    }
+
+    .svg-box {
+      width: 100%;
+      background: #060b14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .comp-node {
+      cursor: pointer;
+    }
+
+    .comp-node circle.badge {
+      fill: #0f172a;
+      stroke: var(--accent);
+      stroke-width: 2;
+    }
+
+    .comp-node text.num {
+      fill: #ffffff;
+      font-size: 12px;
+      font-weight: bold;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+
+    .comp-node text.lbl {
+      fill: #e2e8f0;
+      font-size: 11px;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .comp-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .comp-chip {
+      font-size: 0.78rem;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .comp-chip.active {
+      background: #0369a1;
+      border-color: #38bdf8;
+    }
+
+    .kv {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .kv strong {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-card-2);
+      color: #e2e8f0;
+      position: sticky;
+      top: 0;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(15, 23, 42, 0.55);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .video-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .video-card h4 {
+      margin: 0;
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    .video-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .video-card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .video-card a:hover {
+      text-decoration: underline;
+    }
+
+    .embed-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #050912;
+      display: none;
+    }
+
+    .embed-frame.open {
+      display: block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .note-box {
+      border-left: 4px solid var(--warn);
+      background: rgba(245, 158, 11, 0.1);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-wrap">
+      <div class="brand">
+        <h1>Simulador Técnico de Calefones — IC2 Capacitaciones</h1>
+        <p>Tiro Natural · Tiro Forzado · Tiro Inducido · Ionizados · Manómetro en "U" · SEC D.S. N° 66</p>
+      </div>
+      <div class="controls-top">
+        <label for="gasSelect" style="font-size:0.85rem;color:var(--muted);">Gas:</label>
+        <select id="gasSelect">
+          <option value="GLP">GLP (280 mm.c.a. / 28 mbar)</option>
+          <option value="GN">Gas Natural (180 mm.c.a. / 18 mbar)</option>
+        </select>
+
+        <label for="tiroSelect" style="font-size:0.85rem;color:var(--muted);">Sistema:</label>
+        <select id="tiroSelect">
+          <option value="natural">Tiro Natural (Ionizado)</option>
+          <option value="forzado">Tiro Forzado (Extractor + Presostato)</option>
+          <option value="inducido">Tiro Inducido / Estanco</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="simulador">1. Simulador y Esquema</button>
+    <button class="tab-btn" data-tab="mediciones">2. Mediciones Multímetro</button>
+    <button class="tab-btn" data-tab="fallas">3. Fallas y Reparación</button>
+    <button class="tab-btn" data-tab="desincrustacion">4. Desincrustación y Ductos</button>
+    <button class="tab-btn" data-tab="normativa">5. Normativa SEC DS 66</button>
+    <button class="tab-btn" data-tab="videoteca">6. Biblioteca Videos y Guías</button>
+  </nav>
+
+  <main>
+    <!-- PESTAÑA 1: SIMULADOR Y ESQUEMA -->
+    <section id="tab-simulador" class="tab-panel active">
+      <div class="sim-bar">
+        <button id="btnAgua" class="primary">Abrir / Cerrar Agua</button>
+        <button id="btnFalla">Simular Falla</button>
+        <button id="btnReset">Reiniciar Ciclo</button>
+        <span id="pillAgua" class="status-pill">Agua: Cerrada</span>
+        <span id="pillTiro" class="status-pill">Tiro / Presostato: Reposo</span>
+        <span id="pillChispa" class="status-pill">Chispa (8-10 s): Inactiva</span>
+        <span id="pillLlama" class="status-pill">Llama e Ionización: Apagada</span>
+        <span id="pillManometro" class="status-pill ok">Manómetro: 280 mm.c.a. (Estática)</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Esquema Interactivo (12 Componentes + Manómetro en "U")</h3>
+          <p style="color:var(--muted);font-size:0.85rem;margin-top:-6px;">
+            Haz clic en cualquier número (1 al 12) o en el manómetro en "U" para inspeccionar función, medición y fallas.
+          </p>
+
+          <div class="svg-box">
+            <svg viewBox="0 0 860 500" width="100%" height="auto" aria-label="Esquema técnico de calefón y manómetro en U">
+              <defs>
+                <marker id="arrowGas" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb923c" />
+                </marker>
+                <marker id="arrowWater" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+                </marker>
+              </defs>
+
+              <!-- Ducto superior -->
+              <rect x="330" y="18" width="150" height="44" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+              <text x="405" y="44" fill="#cbd5e1" font-size="12" font-weight="bold" text-anchor="middle">DUCTO EVACUACIÓN</text>
+
+              <!-- Cuerpo principal calefón -->
+              <rect x="230" y="68" width="350" height="390" rx="14" fill="#0d172a" stroke="#334155" stroke-width="2.5" />
+
+              <!-- 11. Extractor / Presostato -->
+              <g id="node-11" class="comp-node" data-comp="11">
+                <rect x="355" y="78" width="100" height="36" rx="8" fill="#172554" stroke="#60a5fa" stroke-width="1.5" />
+                <text x="405" y="100" fill="#bfdbfe" font-size="11" font-weight="bold" text-anchor="middle">EXTRACTOR / PRESO</text>
+                <circle class="badge" cx="472" cy="96" r="12" />
+                <text class="num" x="472" y="96">11</text>
+              </g>
+
+              <!-- 5. Serpentín -->
+              <g id="node-5" class="comp-node" data-comp="5">
+                <path d="M 310 135 L 500 135 L 500 155 L 310 155 L 310 175 L 500 175 L 500 195 L 310 195" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+                <circle class="badge" cx="522" cy="165" r="12" />
+                <text class="num" x="522" y="165">5</text>
+                <text class="lbl" x="540" y="169">Serpentín</text>
+              </g>
+
+              <!-- 6. Quemador + Llama -->
+              <g id="node-6" class="comp-node" data-comp="6">
+                <rect x="315" y="214" width="180" height="24" rx="6" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
+                <text x="405" y="230" fill="#f8fafc" font-size="11" font-weight="bold" text-anchor="middle">QUEMADOR PRINCIPAL</text>
+                <polygon id="flameShape" points="355,212 365,192 375,212 385,188 395,212 405,190 415,212 425,188 435,212 445,194 455,212" fill="#f97316" opacity="0.18" />
+                <circle class="badge" cx="515" cy="226" r="12" />
+                <text class="num" x="515" y="226">6</text>
+                <text class="lbl" x="533" y="230">Quemador</text>
+              </g>
+
+              <!-- 7. Bujías chispa -->
+              <g id="node-7" class="comp-node" data-comp="7">
+                <line x1="340" y1="214" x2="340" y2="198" stroke="#facc15" stroke-width="2.5" />
+                <circle id="sparkDot" cx="340" cy="196" r="6" fill="#facc15" opacity="0.2" />
+                <circle class="badge" cx="285" cy="202" r="12" />
+                <text class="num" x="285" y="202">7</text>
+                <text class="lbl" x="242" y="186">Chispa</text>
+              </g>
+
+              <!-- 8. Sonda ionización -->
+              <g id="node-8" class="comp-node" data-comp="8">
+                <line x1="470" y1="214" x2="470" y2="196" stroke="#22c55e" stroke-width="2.5" />
+                <circle id="ionDot" cx="470" cy="194" r="6" fill="#22c55e" opacity="0.2" />
+                <circle class="badge" cx="285" cy="236" r="12" />
+                <text class="num" x="285" y="236">8</text>
+                <text class="lbl" x="236" y="252">Ionización</text>
+              </g>
+
+              <!-- 9. Sensores térmicos / revoco -->
+              <g id="node-9" class="comp-node" data-comp="9">
+                <rect x="244" y="130" width="52" height="28" rx="6" fill="#312e81" stroke="#818cf8" stroke-width="1.5" />
+                <text x="270" y="148" fill="#e0e7ff" font-size="10" font-weight="bold" text-anchor="middle">NTC/LÍM</text>
+                <circle class="badge" cx="255" cy="118" r="12" />
+                <text class="num" x="255" y="118">9</text>
+              </g>
+
+              <!-- 10. Módulo encendido / baterías -->
+              <g id="node-10" class="comp-node" data-comp="10">
+                <rect x="244" y="282" width="110" height="54" rx="8" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.5" />
+                <text x="299" y="304" fill="#ede9fe" font-size="11" font-weight="bold" text-anchor="middle">MÓDULO 1.5/3V</text>
+                <text x="299" y="320" fill="#c4b5fd" font-size="10" text-anchor="middle">Chispa + Ionización</text>
+                <circle class="badge" cx="255" cy="274" r="12" />
+                <text class="num" x="255" y="274">10</text>
+              </g>
+
+              <!-- 1. Cuerpo agua / membrana / vástago -->
+              <g id="node-1" class="comp-node" data-comp="1">
+                <rect x="372" y="282" width="192" height="62" rx="8" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.8" />
+                <text x="468" y="306" fill="#e0f2fe" font-size="11" font-weight="bold" text-anchor="middle">CUERPO DE AGUA + VENTURI</text>
+                <text x="468" y="323" fill="#bae6fd" font-size="10" text-anchor="middle">Membrana · Vástago · Microswitch</text>
+                <circle class="badge" cx="548" cy="274" r="12" />
+                <text class="num" x="548" y="274">1</text>
+              </g>
+
+              <!-- 2. Flow switch / sensor flujo -->
+              <g id="node-2" class="comp-node" data-comp="2">
+                <rect x="372" y="362" width="90" height="44" rx="8" fill="#082f49" stroke="#7dd3fc" stroke-width="1.5" />
+                <text x="417" y="388" fill="#e0f2fe" font-size="10" font-weight="bold" text-anchor="middle">FLOW SWITCH</text>
+                <circle class="badge" cx="382" cy="416" r="12" />
+                <text class="num" x="382" y="416">2</text>
+              </g>
+
+              <!-- 3. Microinterruptor -->
+              <g id="node-3" class="comp-node" data-comp="3">
+                <rect x="474" y="362" width="90" height="44" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5" />
+                <text x="519" y="388" fill="#fef3c7" font-size="10" font-weight="bold" text-anchor="middle">MICRO SWITCH</text>
+                <circle class="badge" cx="554" cy="416" r="12" />
+                <text class="num" x="554" y="416">3</text>
+              </g>
+
+              <!-- 4. Electroválvulas / cuerpo gas -->
+              <g id="node-4" class="comp-node" data-comp="4">
+                <rect x="244" y="362" width="110" height="58" rx="8" fill="#431407" stroke="#fb923c" stroke-width="1.8" />
+                <text x="299" y="385" fill="#ffedd5" font-size="10" font-weight="bold" text-anchor="middle">ELECTROVÁLVULAS</text>
+                <text x="299" y="401" fill="#fed7aa" font-size="10" text-anchor="middle">Piloto + Quemador</text>
+                <circle class="badge" cx="255" cy="428" r="12" />
+                <text class="num" x="255" y="428">4</text>
+              </g>
+
+              <!-- Conexiones agua y gas -->
+              <line x1="417" y1="458" x2="417" y2="406" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrowWater)" />
+              <text x="424" y="446" fill="#7dd3fc" font-size="10" font-weight="bold">AGUA FRÍA</text>
+
+              <line x1="490" y1="135" x2="490" y2="458" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrowWater)" />
+              <text x="498" y="446" fill="#7dd3fc" font-size="10" font-weight="bold">AGUA CALIENTE</text>
+
+              <line x1="299" y1="458" x2="299" y2="420" stroke="#fb923c" stroke-width="3" marker-end="url(#arrowGas)" />
+              <text x="225" y="446" fill="#fdba74" font-size="10" font-weight="bold">ENTRADA GAS</text>
+
+              <!-- 12. Manómetro en "U" -->
+              <g id="node-12" class="comp-node" data-comp="12">
+                <rect x="615" y="130" width="220" height="275" rx="12" fill="#0b1324" stroke="#38bdf8" stroke-width="2" />
+                <text x="725" y="154" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">MANÓMETRO EN "U" (mm.c.a.)</text>
+                <text id="manometroLabel" x="725" y="172" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">Estática: 280 mm.c.a.</text>
+
+                <!-- Tubo en U -->
+                <path d="M 675 195 L 675 335 A 25 25 0 0 0 725 335 L 725 195" fill="none" stroke="#94a3b8" stroke-width="14" stroke-linejoin="round" />
+                <path d="M 675 195 L 675 335 A 25 25 0 0 0 725 335 L 725 195" fill="none" stroke="#060b14" stroke-width="8" stroke-linejoin="round" />
+
+                <!-- Columna líquida -->
+                <rect id="liqLeft" x="671" y="250" width="8" height="86" fill="#22c55e" />
+                <rect id="liqRight" x="721" y="290" width="8" height="46" fill="#22c55e" />
+                <rect x="671" y="330" width="58" height="10" rx="4" fill="#22c55e" />
+
+                <text x="752" y="254" fill="#cbd5e1" font-size="10">Columna A</text>
+                <text x="752" y="294" fill="#cbd5e1" font-size="10">Columna B</text>
+                <text id="manometroDelta" x="725" y="384" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">ΔP: 280 mm.c.a. (28 mbar)</text>
+                <circle class="badge" cx="815" cy="148" r="12" />
+                <text class="num" x="815" y="148">12</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="comp-list" id="compChips"></div>
+        </div>
+
+        <div class="card" id="inspectorCard">
+          <h3 id="inspTitle">1. Cuerpo de Agua, Venturi, Membrana y Vástago</h3>
+          <div class="kv">
+            <strong>Función en el calefón</strong>
+            <div id="inspFunc"></div>
+          </div>
+          <div class="kv">
+            <strong>Medición / Verificación técnica</strong>
+            <div id="inspMeas"></div>
+          </div>
+          <div class="kv">
+            <strong>Fallas frecuentes y corrección</strong>
+            <div id="inspFault"></div>
+          </div>
+          <div class="note-box" id="inspNote"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: MEDICIONES MULTÍMETRO -->
+    <section id="tab-mediciones" class="tab-panel">
+      <div class="card" style="margin-bottom:16px;">
+        <h2>Mediciones con Multímetro — Componentes de Calefón</h2>
+        <p style="color:var(--muted);margin-top:-6px;">
+          Consulta rápida por componente, escala recomendada, valor/estado esperado y diagnóstico de falla.
+        </p>
+
+        <div class="form-grid">
+          <div>
+            <label for="medFiltro" style="display:block;font-size:0.82rem;color:var(--muted);margin-bottom:4px;">Buscar componente o escala:</label>
+            <input id="medFiltro" type="text" placeholder="Ej: solenoide, 1.5 Vdc, presostato, 60 Ω..." style="width:100%;" />
+          </div>
+          <div>
+            <label for="medSelectorRapido" style="display:block;font-size:0.82rem;color:var(--muted);margin-bottom:4px;">Vista puntual:</label>
+            <select id="medSelectorRapido" style="width:100%;"></select>
+          </div>
+        </div>
+
+        <div class="kv" id="medDetalleCard" style="margin-bottom:14px;"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Componente</th>
+                <th>Escala / Modo Multímetro</th>
+                <th>Valor / Estado Esperado</th>
+                <th>Diagnóstico de Falla</th>
+              </tr>
+            </thead>
+            <tbody id="tablaMedicionesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: FALLAS Y REPARACIÓN -->
+    <section id="tab-fallas" class="tab-panel">
+      <div class="grid-3">
+        <div class="card">
+          <h3>Hay chispa, pero no enciende quemador</h3>
+          <p><strong>Causas habituales:</strong> membrana perforada o fatigada, vástago/eje de agua clavado o con sarro, o electroválvula de quemador sin excitación.</p>
+          <p><strong>Solución:</strong> revisar desplazamiento del vástago al abrir agua, sustituir membrana y lubricar eje con grasa grafitada compatible (nunca lubricantes inflamables en zonas de gas/chispa).</p>
+        </div>
+        <div class="card">
+          <h3>No genera chispa al abrir el agua</h3>
+          <p><strong>Causas habituales:</strong> pilas agotadas o sulfatadas en cajetín (1,5 Vdc / 3 Vdc), microinterruptor descalibrado o mojado por filtración del prensaestopas, o flow switch sin cierre.</p>
+          <p><strong>Solución:</strong> medir voltaje en cajetín, limpiar sulfato con limpia contacto eléctrico, verificar microswitch y corregir filtración en prensa del cuerpo de agua.</p>
+        </div>
+        <div class="card">
+          <h3>Llama amarilla, hollín o se apaga a los minutos</h3>
+          <p><strong>Causas:</strong> llama amarilla/hollín por inyectores gastados, gas equivocado (GLP vs GN) o falta de aire primario/secundario; apagado a los 1–3 min por sensor de revoco/tiro o ducto deficiente.</p>
+          <p><strong>Solución:</strong> limpiar inyectores sin agrandar orificios, verificar presión en manómetro en "U" y corregir ducto de evacuación y ventilaciones del recinto.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 4: DESINCRUSTACIÓN Y DUCTOS -->
+    <section id="tab-desincrustacion" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Desincrustación de Sarro en Serpentín</h3>
+          <p><strong>Síntomas:</strong> ruidos de ebullición ("hervor"), bajo caudal de agua caliente y pérdida de transferencia térmica.</p>
+          <p><strong>Procedimiento seguro:</strong> aislar el serpentín (desmontado o en circuito de limpieza dedicado), recircular solución desincrustante controlada (vinagre o solución ácida diluida según nivel de incrustación), enjuagar abundantemente con agua limpia y neutralizar/verificar estanqueidad antes de rearmar.</p>
+          <div class="note-box">
+            <strong>Precaución química y mecánica:</strong> usa protección ocular y guantes resistentes a ácidos; no dejes soluciones ácidas prolongadas que ataquen el cobre o soldaduras.
+          </div>
+        </div>
+        <div class="card">
+          <h3>Ductos de Evacuación y Ventilaciones</h3>
+          <p><strong>Evacuación de gases:</strong> los calefones tipo B (tiro natural o forzado) evacuan productos de combustión al exterior mediante ducto rígido hermético y sombrerete reglamentario, evitando tramos horizontales excesivos o estrangulamientos.</p>
+          <p><strong>Ventilación del recinto:</strong> garantizar aberturas de ventilación (superior e inferior cuando corresponda) con área libre suficiente y sin obstrucciones para asegurar combustión limpia y evitar acumulación de CO.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 5: NORMATIVA SEC DS 66 -->
+    <section id="tab-normativa" class="tab-panel">
+      <div class="card">
+        <h2>Criterios Clave — Decreto Supremo N° 66 (SEC Chile)</h2>
+        <ul>
+          <li><strong>Habilitación:</strong> intervenciones en instalaciones interiores de gas y tramitación ante la SEC (como declaración TC6) deben ser ejecutadas por instaladores autorizados SEC de la clase correspondiente.</li>
+          <li><strong>Presiones nominales de referencia:</strong> GLP en torno a <strong>280 mm.c.a. (28 mbar)</strong> y Gas Natural en torno a <strong>180 mm.c.a. (18 mbar)</strong>; verificar estática y dinámica con manómetro en "U" o columna de agua.</li>
+          <li><strong>Recintos prohibidos y ubicación:</strong> respetar estrictamente las prohibiciones de instalación de artefactos de cámara abierta/tiro natural en recintos no permitidos (como baños o dormitorios) y las condiciones de montaje en muros no combustibles o debidamente protegidos.</li>
+          <li><strong>Seguridad eléctrica asociada (220 Vac):</strong> en artefactos con extractor o alimentación de red, exigir circuito con protección diferencial y puesta a tierra normativa.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 6: BIBLIOTECA VIDEOS Y GUÍAS -->
+    <section id="tab-videoteca" class="tab-panel">
+      <div class="card" style="margin-bottom:16px;">
+        <h2>Videoteca y Guías — IC2 Capacitaciones</h2>
+        <p style="color:var(--muted);margin-top:-6px;">
+          Carpetas de Google Drive, videos técnicos del curso y referencias de lavado de serpentín. Puedes abrir el enlace o previsualizar videos de Drive directamente aquí.
+        </p>
+
+        <div class="form-grid">
+          <input id="vidTitulo" type="text" placeholder="Título del video o guía" />
+          <select id="vidCategoria">
+            <option value="Carpeta Drive">Carpeta Drive</option>
+            <option value="Video Drive">Video Drive</option>
+            <option value="Lavado Serpentín">Lavado Serpentín</option>
+            <option value="Guía / Apoyo">Guía / Apoyo</option>
+          </select>
+          <input id="vidUrl" type="url" placeholder="https://..." />
+          <button id="btnAddVid" class="primary">Agregar a Biblioteca</button>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+          <button class="tab-btn active" data-vfilter="ALL">Todos</button>
+          <button class="tab-btn" data-vfilter="Carpeta Drive">Carpetas Drive</button>
+          <button class="tab-btn" data-vfilter="Video Drive">Videos Drive</button>
+          <button class="tab-btn" data-vfilter="Lavado Serpentín">Lavado Serpentín</button>
+          <button class="tab-btn" data-vfilter="Guía / Apoyo">Guías / Apoyo</button>
+          <button id="btnResetVid" class="danger-btn" style="margin-left:auto;">Restaurar Lista Original</button>
+        </div>
+
+        <div id="vidGrid" class="grid-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "ic2_calefon_biblioteca_v1";
+
+    const COMPONENTES = {
+      1: {
+        title: "1. Cuerpo de Agua, Venturi, Membrana y Vástago",
+        func: "Al circular agua, el estrechamiento Venturi genera diferencia de presión que empuja la membrana y desplaza el vástago hacia el cuerpo de gas y el microinterruptor.",
+        meas: "Inspección visual de fugas en prensaestopas, suavidad del vástago y caudal a la salida.",
+        fault: "Membrana rota o vástago pegado impide abrir gas o deja el quemador encendido al cerrar el agua.",
+        note: "Si hay filtración de agua sobre el microinterruptor o módulo eléctrico, corrige de inmediato la empaquetadura/prensa."
+      },
+      2: {
+        title: "2. Flow Switch / Sensor de Flujo",
+        func: "Detecta caudal de agua (por imán/contacto reed o turbina/señal) para habilitar la secuencia de encendido.",
+        meas: "Continuidad o señal de control al abrir llave de agua caliente.",
+        fault: "Atascado por sarro/impurezas o sensor dañado: bloquea el encendido aunque haya presión.",
+        note: "Limpiar filtro de entrada de agua fría ayuda a evitar obstrucciones en sensores de flujo y Venturi."
+      },
+      3: {
+        title: "3. Microinterruptor (Micro Switch)",
+        func: "Conmuta el circuito de bajo voltaje al ser accionado por el vástago hidráulico cuando entra agua.",
+        meas: "Escala Continuidad / Resistencia (200 Ω o 2000 Ω): abierto en reposo y cerrado al accionar el balancín.",
+        fault: "Sin continuidad al accionarlo o mojado por goteo: no arranca la chispa.",
+        note: "Verifica siempre que no le caiga agua desde el cuerpo hidráulico."
+      },
+      4: {
+        title: "4. Electroválvulas (Piloto y Quemador Principal)",
+        func: "Permiten el paso controlado de gas hacia el piloto y/o quemador principal según orden del módulo.",
+        meas: "Resistencia (200 Ω / 2000 Ω): electroválvula verde ~60 Ω, roja ~40 Ω (o según bobinado/solenoide del modelo).",
+        fault: "Bobina abierta/cortada o terminales sulfatados: no abre gas o se apaga tras encender.",
+        note: "Revisa terminales sulfatados y mide en escala de resistencia adecuada, no solo continuidad sonora."
+      },
+      5: {
+        title: "5. Serpentín Intercambiador de Calor",
+        func: "Transfiere el calor de la llama del quemador al agua sanitaria que circula en su interior.",
+        meas: "Caída de caudal por sarro, temperatura de salida y revisión de posibles fugas/picaduras.",
+        fault: "Incrustación de sarro (ruidos de ebullición, poca agua caliente) o perforación.",
+        note: "Desincrustar con solución adecuada y enjuagar a fondo antes de rearmar."
+      },
+      6: {
+        title: "6. Quemador Principal e Inyectores",
+        func: "Mezcla gas con aire primario/secundario y genera la llama para calentar el serpentín.",
+        meas: "Color de llama (azul estable con punta definida) y presión dinámica en manómetro en 'U'.",
+        fault: "Llama amarilla/hollín por inyectores sucios/gastados o calibración/gas incorrecto.",
+        note: "No agrandes los orificios de los inyectores al limpiarlos."
+      },
+      7: {
+        title: "7. Bujías de Encendido (Chispa)",
+        func: "Producen arco eléctrico de alta tensión durante ~8–10 s al iniciar demanda de agua hasta lograr llama.",
+        meas: "Chispa visible y distancia de arco correcta (separación de electrodos según fabricante).",
+        fault: "Porcelana fisurada, derivación a masa o distancia incorrecta: chispa débil o desviada.",
+        note: "La chispa se activa al circular agua y se detiene al detectar llama o cumplirse el tiempo de seguridad."
+      },
+      8: {
+        title: "8. Sonda de Ionización",
+        func: "Detecta la presencia de llama mediante rectificación/corriente de ionización y confirma al módulo que mantenga el gas.",
+        meas: "Resistencia a masa en módulo (~700.000 Ω ref. en prueba estática) y limpieza superficial.",
+        fault: "Sonda sucia con hollín/óxido o mal posicionada en la llama: el quemador enciende y corta al instante.",
+        note: "Debe quedar envuelta en la zona limpia de la llama sin tocar partes metálicas indebidas."
+      },
+      9: {
+        title: "9. Sensores Térmicos / Límite / Revoco",
+        func: "Protegen contra sobretemperatura del agua o evacuación deficiente de gases (revoco).",
+        meas: "Continuidad en frío (normalmente cerrados, NC); abren al superar su temperatura nominal.",
+        fault: "Abiertos en frío o activados por ducto obstruido/mal tiro: impiden o cortan el encendido.",
+        note: "Si el equipo se apaga a los pocos minutos, revisa ducto, sombrerete y ventilación antes de puentear nada."
+      },
+      10: {
+        title: "10. Módulo de Encendido y Cajetín de Baterías",
+        func: "Coordina secuencia de encendido, chispa, ionización, válvulas y protecciones (1,5 Vdc o 3 Vdc).",
+        meas: "Voltaje DC (20 DCV) en pilas/cajetín (1,5 Vdc o 3 Vdc; ~1,20 V o menos indica agotamiento).",
+        fault: "Pilas descargadas, sulfatación en portapilas o módulo dañado.",
+        note: "Limpia bornes sulfatados y verifica polaridad."
+      },
+      11: {
+        title: "11. Extractor de Gases y Presostato Diferencial",
+        func: "En tiro forzado/inducido, extrae gases y el presostato confirma presión diferencial/tiro antes de abrir gas.",
+        meas: "Resistencia de bobinado (2000 Ω), alimentación 220 Vac (si aplica) y cierre del presostato al girar.",
+        fault: "Extractor detenido, capacitor desvalorizado o presostato no conmuta: bloquea encendido.",
+        note: "En equipos de 220 Vac exige protección diferencial y tierra normativa."
+      },
+      12: {
+        title: "12. Manómetro en 'U' (Presión de Gas en mm.c.a.)",
+        func: "Mide la diferencia de altura entre ambas columnas líquidas para comprobar presión estática y dinámica del gas.",
+        meas: "GLP ~280 mm.c.a. (28 mbar) / GN ~180 mm.c.a. (18 mbar); observa caída al abrir el quemador (presión dinámica).",
+        fault: "Presión insuficiente, regulador defectuoso o caída excesiva bajo carga.",
+        note: "Verifica siempre con el artefacto encendido (dinámica) además de la estática."
+      }
+    };
+
+    const MEDICIONES = [
+      {
+        comp: "Microinterruptor (Micro switch)",
+        escala: "Continuidad / Resistencia (200 Ω o 2000 Ω)",
+        esperado: "Abierto en reposo; continuidad al accionar balancín/vástago.",
+        falla: "Sin continuidad al mover balancín: microswitch dañado (reemplazar)."
+      },
+      {
+        comp: "Electroválvula verde (Quemador)",
+        escala: "Resistencia (200 Ω o 2000 Ω)",
+        esperado: "~60 Ω entre regleta y masa/cuerpo.",
+        falla: "Sin lectura / circuito abierto: bobina quemada o terminal sulfatado."
+      },
+      {
+        comp: "Electroválvula roja (Piloto)",
+        escala: "Resistencia (200 Ω o 2000 Ω) / Prueba 1,5 V",
+        esperado: "~40 Ω; prueba extra con 1,5 V tipo D para verificar accionamiento.",
+        falla: "Sin lectura o sin accionamiento con 1,5 V: bobina dañada o sulfatación."
+      },
+      {
+        comp: "Solenoide 3 pines (Común al centro)",
+        escala: "Resistencia (200 Ω / 2000 Ω)",
+        esperado: "Centro–Izq.: 5–10 Ω / Centro–Der.: 400–700 Ω (o 500–800 Ω).",
+        falla: "Lectura fuera de rango o abierta: solenoide defectuoso."
+      },
+      {
+        comp: "Sensores de temperatura / Revoco / Protección",
+        escala: "Continuidad / Resistencia (200 Ω)",
+        esperado: "Continuidad en frío (NC); abren al superar temp. (80–85 °C / 90 °C / 100–120 °C).",
+        falla: "Abierto en frío o contacto sulfatado: limpiar o reemplazar por igual valor."
+      },
+      {
+        comp: "Módulo de encendido (Bujías)",
+        escala: "Resistencia (2000 kΩ)",
+        esperado: "Continuidad / lectura entre ambos cables de bujías (~2000 Ω ref.).",
+        falla: "Sin continuidad entre cables de bujías: módulo dañado."
+      },
+      {
+        comp: "Módulo de encendido (Sonda de ionización)",
+        escala: "Resistencia (2000 kΩ)",
+        esperado: "Continuidad / lectura entre cable de sonda y masa (~700.000 Ω ref.).",
+        falla: "Sin continuidad a masa: módulo con falla."
+      },
+      {
+        comp: "Pilas y Cajetín de baterías",
+        escala: "Voltaje DC (20 DCV)",
+        esperado: "1,5 Vdc (paralelo / piloto semipermanente) o 3 Vdc (serie / sin piloto).",
+        falla: "~1,20 V o menor: pilas agotadas; terminales sulfatados: limpiar."
+      },
+      {
+        comp: "Motor extractor de gases",
+        escala: "Resistencia (2000 Ω) y Vac",
+        esperado: "Bobinado con lectura válida; alimentación 220 Vac con diferencial.",
+        falla: "Marca 1 u OL: bobina cortada; revisar llegada 220 Vac o capacitor."
+      },
+      {
+        comp: "Capacitor de partida (Splendid)",
+        escala: "Capacitancia (µF)",
+        esperado: "~2,5 µF ±5% (descargar previamente si corresponde).",
+        falla: "Fuera de tolerancia / sin capacitancia: cambiar capacitor."
+      },
+      {
+        comp: "Presostato diferencial (ej. KFY-1)",
+        escala: "Continuidad y Vdc",
+        esperado: "Normalmente abierto (NA); cierra al operar extractor (1,5 Vdc o 3 Vdc).",
+        falla: "No cierra con extractor activo: presostato o mangueras/presión defectuosos."
+      },
+      {
+        comp: "Flow Switch (Reed Switch)",
+        escala: "Continuidad (3 Vdc alimentación)",
+        esperado: "Abierto sin flujo; continuidad al circular agua (imán acciona láminas).",
+        falla: "No cierra con caudal de agua: sensor de flujo dañado."
+      }
+    ];
+
+    const VIDEOS_INICIALES = [
+      {
+        titulo: "Carpeta Drive: Videos de Verificación",
+        categoria: "Carpeta Drive",
+        url: "https://drive.google.com/drive/folders/1g4SaoQxBfPYg3V4s3ch104DmGGTsie4n?usp=drive_link",
+        desc: "Carpeta de videos de verificación e inspección en Google Drive."
+      },
+      {
+        titulo: "Carpeta Drive: Videos de Calefont",
+        categoria: "Carpeta Drive",
+        url: "https://drive.google.com/drive/folders/1z5sUCUQq4pfgg9bu1CFdsYJNTFjlAI_c?usp=drive_link",
+        desc: "Carpeta principal de videos técnicos de calefones en Google Drive."
+      },
+      {
+        titulo: "Carpeta Drive: Videos de Apoyo",
+        categoria: "Carpeta Drive",
+        url: "https://drive.google.com/drive/folders/1czZ5u2UKLkJDkCLbiamjcqG_O3j9kIbS?usp=drive_link",
+        desc: "Carpeta de videos complementarios y capacitación en Google Drive."
+      },
+      {
+        titulo: "Funcionamiento de Calefont.mp4",
+        categoria: "Video Drive",
+        url: "https://drive.google.com/file/d/1Wrep9YZRcM-72kVDiPipl3uO3QC_hYvh/view?usp=drivesdk",
+        desc: "Estructura interna, módulos de agua/gas, electrodos y sensores."
+      },
+      {
+        titulo: "Medicion de aislacion vs continuidad.mp4",
+        categoria: "Video Drive",
+        url: "https://drive.google.com/file/d/1oO30undYgZjlOi9aDHd2mkaqHZwIzwuW/view?usp=drivesdk",
+        desc: "Uso del multímetro en resistencia vs continuidad y válvulas solenoides."
+      },
+      {
+        titulo: "Funcionamiento de calefont.mp4 (Fallas y ajustes)",
+        categoria: "Video Drive",
+        url: "https://drive.google.com/file/d/1-ovUy-w9WmKjodj1m98nWzHqFCWpE9Xk/view?usp=drivesdk",
+        desc: "Diagnóstico de fallas frecuentes, bobinas, cuerpo de agua y regulaciones."
+      },
+      {
+        titulo: "Junker 1.mp4",
+        categoria: "Video Drive",
+        url: "https://drive.google.com/file/d/1-tCduuJnx1eNJFrdmpzRyvWvFIZWlvOx/view?usp=drivesdk",
+        desc: "Simulación de problemas y mantenimiento en calefón ionizado."
+      },
+      {
+        titulo: "Junker 2.mp4",
+        categoria: "Video Drive",
+        url: "https://drive.google.com/file/d/1JVb_5mv49QWCEL6PW39y_wb3c-DfEid5/view?usp=drivesdk",
+        desc: "Desarme, revisión de membrana y pruebas de funcionamiento."
+      },
+      {
+        titulo: "Capacitación nuevos calefones Splendid 7 litros tiro forzado.mp4",
+        categoria: "Video Drive",
+        url: "https://drive.google.com/file/d/1LiZXq8XXLTAhBGdo3GEPVJ6X6dMWJIeh/view?usp=drivesdk",
+        desc: "Características de calefones tiro forzado y sistemas de seguridad."
+      },
+      {
+        titulo: "Normas de instalación, mantención y fallas frecuentes.mp4",
+        categoria: "Video Drive",
+        url: "https://drive.google.com/file/d/1duyb-c84PaQdMKx32e2bu-PtiI0B7EIe/view?usp=drivesdk",
+        desc: "Clasificación de artefactos, ventilaciones y criterios D.S. N° 66."
+      },
+      {
+        titulo: "Guía para supervisar la instalación de calefones Albin Trotter.mp4",
+        categoria: "Video Drive",
+        url: "https://drive.google.com/file/d/1wdC1OjZ-Qi08aEjcIiIZa7d2NdSlDggk/view?usp=drivesdk",
+        desc: "Supervisión de instalación, cilindros, muros y evacuación."
+      },
+      {
+        titulo: "¿Qué es una Inspección Periódica.mp4",
+        categoria: "Video Drive",
+        url: "https://drive.google.com/file/d/1uW0grVrNhl1PO08ZhRXFlsU8dwiDdh38/view?usp=drivesdk",
+        desc: "Hermeticidad con columna de agua, monóxido de carbono y prueba de tiro."
+      },
+      {
+        titulo: "Limpieza de con acido muriatico.mp4",
+        categoria: "Video Drive",
+        url: "https://drive.google.com/file/d/1WXwNKxIa7cEMp2GkNQ5KM2JTRmCnE4yj/view?usp=drivesdk",
+        desc: "Reacción química y precauciones al limpiar incrustaciones."
+      },
+      {
+        titulo: "SOLDADURA A LA PLATA.mp4",
+        categoria: "Guía / Apoyo",
+        url: "https://drive.google.com/file/d/19iQ8pRQfX9uLSukLYsUuQzwSuqykbn_t/view?usp=drivesdk",
+        desc: "Técnica de soldadura capilar a la plata en tuberías de cobre."
+      },
+      {
+        titulo: "Como eliminar el Sarro de serpentín del calefón y las tuberías",
+        categoria: "Lavado Serpentín",
+        url: "https://www.youtube.com/watch?v=AhpyXvA9iBg",
+        desc: "Procedimiento práctico de limpieza de sarro en serpentín y cañerías."
+      },
+      {
+        titulo: "Limpieza de tuberías de agua caliente y el calefon del sarro",
+        categoria: "Lavado Serpentín",
+        url: "https://www.youtube.com/watch?v=f3oarzmvifE",
+        desc: "Desincrustación de sarro en serpentín y red de agua caliente."
+      },
+      {
+        titulo: "Asi limpio las serpentinas de calefón",
+        categoria: "Lavado Serpentín",
+        url: "https://www.youtube.com/watch?v=9PkOQDD0GD8",
+        desc: "Demostración directa de lavado de serpentín de calefón."
+      }
+    ];
+
+    // Pestañas principales
+    document.querySelectorAll("nav.tabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("nav.tabs .tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Inspector de 12 componentes
+    const chipsWrap = document.getElementById("compChips");
+    let activeComp = 1;
+
+    function selectComp(num) {
+      activeComp = Number(num);
+      const data = COMPONENTES[activeComp];
+      document.getElementById("inspTitle").textContent = data.title;
+      document.getElementById("inspFunc").textContent = data.func;
+      document.getElementById("inspMeas").textContent = data.meas;
+      document.getElementById("inspFault").textContent = data.fault;
+      document.getElementById("inspNote").innerHTML = "<strong>Nota de taller:</strong> " + data.note;
+
+      document.querySelectorAll(".comp-chip").forEach(c => {
+        c.classList.toggle("active", Number(c.dataset.comp) === activeComp);
+      });
+    }
+
+    for (let i = 1; i <= 12; i++) {
+      const chip = document.createElement("button");
+      chip.className = "comp-chip";
+      chip.dataset.comp = i;
+      chip.textContent = i + ". " + COMPONENTES[i].title.split(".")[1].split(",")[0].trim();
+      chip.addEventListener("click", () => selectComp(i));
+      chipsWrap.appendChild(chip);
+    }
+
+    document.querySelectorAll(".comp-node").forEach(node => {
+      node.addEventListener("click", () => selectComp(node.dataset.comp));
+    });
+    selectComp(1);
+
+    // Simulador de ciclo y manómetro en U
+    let aguaAbierta = false;
+    let fallaActiva = false;
+    let sparkTimer = null;
+    let igniteTimer = null;
+    let chispaActiva = false;
+    let llamaEncendida = false;
+
+    const gasSelect = document.getElementById("gasSelect");
+    const tiroSelect = document.getElementById("tiroSelect");
+
+    function clearSimTimers() {
+      if (sparkTimer) {
+        clearTimeout(sparkTimer);
+        sparkTimer = null;
+      }
+      if (igniteTimer) {
+        clearTimeout(igniteTimer);
+        igniteTimer = null;
+      }
+    }
+
+    function updateManometro() {
+      const esGLP = gasSelect.value === "GLP";
+      const estatica = esGLP ? 280 : 180;
+      const mbarEst = esGLP ? 28 : 18;
+      const activa = llamaEncendida ? Math.round(estatica * 0.86) : estatica;
+      const mbarAct = esGLP ? (llamaEncendida ? "24,1" : "28") : (llamaEncendida ? "15,5" : "18");
+
+      const shift = llamaEncendida ? 14 : 6;
+      document.getElementById("liqLeft").setAttribute("y", 250 - shift);
+      document.getElementById("liqLeft").setAttribute("height", 86 + shift);
+      document.getElementById("liqRight").setAttribute("y", 290 + shift);
+      document.getElementById("liqRight").setAttribute("height", 46 - shift);
+
+      document.getElementById("manometroLabel").textContent =
+        (llamaEncendida ? "Dinámica: " : "Estática: ") + activa + " mm.c.a.";
+      document.getElementById("manometroDelta").textContent =
+        "ΔP: " + activa + " mm.c.a. (" + mbarAct + " mbar) · Nom. " + mbarEst + " mbar";
+
+      const pillMan = document.getElementById("pillManometro");
+      pillMan.textContent = "Manómetro: " + activa + " mm.c.a. (" + (llamaEncendida ? "Dinámica" : "Estática") + ")";
+      pillMan.className = "status-pill " + (llamaEncendida ? "warn" : "ok");
+    }
+
+    function renderSimState() {
+      const pillAgua = document.getElementById("pillAgua");
+      const pillTiro = document.getElementById("pillTiro");
+      const pillChispa = document.getElementById("pillChispa");
+      const pillLlama = document.getElementById("pillLlama");
+
+      pillAgua.textContent = "Agua: " + (aguaAbierta ? "Abierta" : "Cerrada");
+      pillAgua.className = "status-pill " + (aguaAbierta ? "ok" : "");
+
+      const tiro = tiroSelect.value;
+      if (!aguaAbierta) {
+        pillTiro.textContent = "Tiro / Presostato: Reposo";
+        pillTiro.className = "status-pill";
+      } else if (tiro === "natural") {
+        pillTiro.textContent = "Tiro Natural: Operativo";
+        pillTiro.className = "status-pill ok";
+      } else if (fallaActiva && Math.random() < 0.45) {
+        pillTiro.textContent = "Presostato / Tiro: Sin cierre";
+        pillTiro.className = "status-pill err";
+      } else {
+        pillTiro.textContent = (tiro === "forzado" ? "Extractor + Presostato" : "Circuito Estanco") + ": OK";
+        pillTiro.className = "status-pill ok";
+      }
+
+      pillChispa.textContent = "Chispa (8-10 s): " + (chispaActiva ? "Activa" : "Inactiva");
+      pillChispa.className = "status-pill " + (chispaActiva ? "warn" : "");
+
+      pillLlama.textContent = "Llama e Ionización: " + (llamaEncendida ? "Encendida / Ionizada" : "Apagada");
+      pillLlama.className = "status-pill " + (llamaEncendida ? "ok" : (fallaActiva && aguaAbierta ? "err" : ""));
+
+      document.getElementById("flameShape").setAttribute("opacity", llamaEncendida ? "0.95" : "0.15");
+      document.getElementById("sparkDot").setAttribute("opacity", chispaActiva ? "1" : "0.2");
+      document.getElementById("ionDot").setAttribute("opacity", llamaEncendida ? "1" : "0.2");
+
+      updateManometro();
+    }
+
+    function startSequence() {
+      clearSimTimers();
+      chispaActiva = false;
+      llamaEncendida = false;
+
+      if (!aguaAbierta) {
+        renderSimState();
+        return;
+      }
+
+      chispaActiva = true;
+      renderSimState();
+
+      igniteTimer = setTimeout(() => {
+        if (!aguaAbierta) return;
+        if (!fallaActiva) {
+          llamaEncendida = true;
+          chispaActiva = false;
+        }
+        renderSimState();
+      }, 1400);
+
+      sparkTimer = setTimeout(() => {
+        chispaActiva = false;
+        renderSimState();
+      }, 8500);
+    }
+
+    document.getElementById("btnAgua").addEventListener("click", () => {
+      aguaAbierta = !aguaAbierta;
+      startSequence();
+    });
+
+    document.getElementById("btnFalla").addEventListener("click", () => {
+      fallaActiva = !fallaActiva;
+      if (aguaAbierta) {
+        startSequence();
+      } else {
+        renderSimState();
+      }
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      clearSimTimers();
+      aguaAbierta = false;
+      fallaActiva = false;
+      chispaActiva = false;
+      llamaEncendida = false;
+      renderSimState();
+    });
+
+    gasSelect.addEventListener("change", updateManometro);
+    tiroSelect.addEventListener("change", renderSimState);
+    renderSimState();
+
+    // Pestaña 2: Mediciones Multímetro
+    const medBody = document.getElementById("tablaMedicionesBody");
+    const medFiltro = document.getElementById("medFiltro");
+    const medSelectorRapido = document.getElementById("medSelectorRapido");
+    const medDetalleCard = document.getElementById("medDetalleCard");
+
+    MEDICIONES.forEach((m, idx) => {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = m.comp;
+      medSelectorRapido.appendChild(opt);
+    });
+
+    function renderMedDetalle() {
+      const m = MEDICIONES[Number(medSelectorRapido.value) || 0];
+      medDetalleCard.innerHTML =
+        "<strong>" + m.comp + "</strong>" +
+        "<div><b>Escala:</b> " + m.escala + "</div>" +
+        "<div><b>Valor / Estado esperado:</b> " + m.esperado + "</div>" +
+        "<div><b>Diagnóstico de falla:</b> " + m.falla + "</div>";
+    }
+
+    function renderTablaMediciones() {
+      const q = medFiltro.value.trim().toLowerCase();
+      medBody.innerHTML = "";
+      MEDICIONES.filter(m =>
+        !q ||
+        m.comp.toLowerCase().includes(q) ||
+        m.escala.toLowerCase().includes(q) ||
+        m.esperado.toLowerCase().includes(q) ||
+        m.falla.toLowerCase().includes(q)
+      ).forEach(m => {
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+          "<td><strong>" + m.comp + "</strong></td>" +
+          "<td>" + m.escala + "</td>" +
+          "<td>" + m.esperado + "</td>" +
+          "<td>" + m.falla + "</td>";
+        medBody.appendChild(tr);
+      });
+    }
+
+    medSelectorRapido.addEventListener("change", renderMedDetalle);
+    medFiltro.addEventListener("input", renderTablaMediciones);
+    renderMedDetalle();
+    renderTablaMediciones();
+
+    // Pestaña 6: Videoteca
+    function cargarVideos() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return VIDEOS_INICIALES.slice();
+    }
+
+    let videos = cargarVideos();
+    let vFilter = "ALL";
+
+    function guardarVideos() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(videos));
+      } catch (e) {}
+    }
+
+    function getDrivePreviewUrl(url) {
+      const match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (match && match[1]) {
+        return "https://drive.google.com/file/d/" + match[1] + "/preview";
+      }
+      return null;
+    }
+
+    function renderVideos() {
+      const grid = document.getElementById("vidGrid");
+      grid.innerHTML = "";
+
+      videos
+        .filter(v => vFilter === "ALL" || v.categoria === vFilter)
+        .forEach(v => {
+          const card = document.createElement("div");
+          card.className = "video-card";
+
+          const title = document.createElement("h4");
+          title.textContent = v.titulo;
+
+          const badge = document.createElement("span");
+          badge.className = "status-pill";
+          badge.style.alignSelf = "flex-start";
+          badge.textContent = v.categoria;
+
+          const desc = document.createElement("p");
+          desc.textContent = v.desc || "Recurso técnico de capacitación.";
+
+          const link = document.createElement("a");
+          link.href = v.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Abrir enlace ↗";
+
+          card.append(title, badge, desc, link);
+
+          const previewSrc = getDrivePreviewUrl(v.url);
+          if (previewSrc) {
+            const btnPrev = document.createElement("button");
+            btnPrev.textContent = "Previsualizar aquí";
+            const iframe = document.createElement("iframe");
+            iframe.className = "embed-frame";
+            iframe.setAttribute("allow", "autoplay");
+            btnPrev.addEventListener("click", () => {
+              if (!iframe.src) iframe.src = previewSrc;
+              iframe.classList.toggle("open");
+            });
+            card.append(btnPrev, iframe);
+          }
+
+          grid.appendChild(card);
+        });
+    }
+
+    document.querySelectorAll("[data-vfilter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-vfilter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        vFilter = btn.dataset.vfilter;
+        renderVideos();
+      });
+    });
+
+    document.getElementById("btnAddVid").addEventListener("click", () => {
+      const titulo = document.getElementById("vidTitulo").value.trim();
+      const categoria = document.getElementById("vidCategoria").value;
+      const url = document.getElementById("vidUrl").value.trim();
+      if (!titulo || !url) return;
+
+      videos.unshift({
+        titulo,
+        categoria,
+        url,
+        desc: "Agregado en biblioteca del simulador."
+      });
+      guardarVideos();
+      renderVideos();
+      document.getElementById("vidTitulo").value = "";
+      document.getElementById("vidUrl").value = "";
+    });
+
+    document.getElementById("btnResetVid").addEventListener("click", () => {
+      videos = VIDEOS_INICIALES.slice();
+      guardarVideos();
+      renderVideos();
+    });
+
+    renderVideos();
+  </script>
+</body>
+</html>
